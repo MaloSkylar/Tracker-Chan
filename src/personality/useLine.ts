@@ -6,6 +6,11 @@ import { getBank } from './banks';
 import { renderLine } from './engine';
 import type { LineContext } from './types';
 
+// Ids of recently shown lines, newest last, so the engine can avoid repeats.
+// Kept in memory for now; it moves into storage with the shown_lines table later.
+const recent: string[] = [];
+const RECENT_MAX = 200;
+
 /** Returns a line for the active personality. Pass a `seed` that changes when a new line is wanted. */
 export function useLine(ctx: Omit<LineContext, 'intensity'>, seed: unknown = 0) {
   const { settings } = useSettings();
@@ -16,7 +21,11 @@ export function useLine(ctx: Omit<LineContext, 'intensity'>, seed: unknown = 0) 
     () => {
       void seed; // a new seed asks for a fresh line
       const vars = JSON.parse(varsKey) as Record<string, string | number>;
-      return renderLine(bank, { event, streak, behavior, bond, vars, intensity: settings.intensity })?.text ?? '';
+      const line = renderLine(bank, { event, streak, behavior, bond, vars, intensity: settings.intensity }, recent);
+      if (!line) return '';
+      recent.push(line.id);
+      if (recent.length > RECENT_MAX) recent.splice(0, recent.length - RECENT_MAX);
+      return line.text;
     },
     [bank, settings.intensity, event, streak, behavior, bond, varsKey, seed],
   );

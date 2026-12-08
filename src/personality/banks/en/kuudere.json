@@ -58,11 +58,6 @@
    "text": "Every dose today. ...Well done."
   },
   {
-   "id": "kuudere.water_logged.0",
-   "event": "water_logged",
-   "text": "Water. Good."
-  },
-  {
    "id": "kuudere.water_goal.0",
    "event": "water_goal",
    "text": "Hydration goal reached. ...Good."
@@ -158,6 +153,76 @@
    "id": "kuudere.tap.2",
    "event": "tap",
    "text": "...That tickles. Slightly."
+  },
+  {
+   "id": "kuudere.water_logged.0",
+   "event": "water_logged",
+   "text": "Water. Good."
+  },
+  {
+   "id": "kuudere.water_logged.1",
+   "event": "water_logged",
+   "text": "Glass {glasses}. {left} remaining."
+  },
+  {
+   "id": "kuudere.water_logged.2",
+   "event": "water_logged",
+   "text": "Noted."
+  },
+  {
+   "id": "kuudere.water_logged.3",
+   "event": "water_logged",
+   "text": "...Good. Keep going."
+  },
+  {
+   "id": "kuudere.water_logged.4",
+   "event": "water_logged",
+   "text": "Hydration logged."
+  },
+  {
+   "id": "kuudere.water_logged.5",
+   "event": "water_logged",
+   "text": "{glasses} of {goal}. Steady."
+  },
+  {
+   "id": "kuudere.water_logged.6",
+   "event": "water_logged",
+   "text": "Another glass. That's sensible."
+  },
+  {
+   "id": "kuudere.water_logged.7",
+   "event": "water_logged",
+   "text": "You're drinking regularly today. ...I noticed."
+  },
+  {
+   "id": "kuudere.water_half.0",
+   "event": "water_half",
+   "text": "Halfway. Good pace."
+  },
+  {
+   "id": "kuudere.water_half.1",
+   "event": "water_half",
+   "text": "Half of today's water. ...Well done."
+  },
+  {
+   "id": "kuudere.water_almost.0",
+   "event": "water_almost",
+   "text": "One glass left."
+  },
+  {
+   "id": "kuudere.water_almost.1",
+   "event": "water_almost",
+   "text": "Almost there. One more."
+  },
+  {
+   "id": "kuudere.water_over.0",
+   "event": "water_over",
+   "text": "Past your goal. ...Don't overdo it."
+  },
+  {
+   "id": "kuudere.water_over.1",
+   "event": "water_over",
+   "text": "More than enough. Good."
   }
  ]
 }

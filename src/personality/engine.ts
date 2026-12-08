@@ -52,7 +52,9 @@ export function pickLine(
   const tier = pool.filter((l) => specificity(l) === best);
   const candidates = tier.length >= 2 ? tier : pool;
 
-  const recentSet = new Set(recent.slice(-Math.max(1, Math.floor(candidates.length * 0.75))));
+  const ids = new Set(candidates.map((l) => l.id));
+  const keep = Math.max(1, Math.floor(candidates.length * 0.75));
+  const recentSet = new Set(recent.filter((id) => ids.has(id)).slice(-keep));
   const fresh = candidates.filter((l) => !recentSet.has(l.id));
   const from = fresh.length > 0 ? fresh : candidates;
   return from[Math.floor(random() * from.length)];

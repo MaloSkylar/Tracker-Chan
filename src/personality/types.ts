@@ -6,7 +6,7 @@ export type Behavior = 'on_track' | 'slipping' | 'returning';
 export type PersonalityEvent =
   | 'dose_due' | 'dose_taken' | 'dose_taken_late'
   | 'dose_missed_1' | 'dose_missed_2' | 'dose_missed_3'
-  | 'all_doses_done' | 'water_logged' | 'water_goal'
+  | 'all_doses_done' | 'water_logged' | 'water_half' | 'water_almost' | 'water_goal' | 'water_over'
   | 'mood_low' | 'mood_neutral' | 'mood_high'
   | 'workout_start' | 'set_done' | 'personal_best' | 'workout_done' | 'workout_skipped'
   | 'streak_milestone' | 'greeting_morning' | 'greeting_night' | 'return_after_gap' | 'tap';

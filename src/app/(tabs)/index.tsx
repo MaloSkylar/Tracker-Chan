@@ -62,7 +62,17 @@ export default function HomeScreen() {
     await repo.addWater(settings.glassMl);
     const after = waterMl + settings.glassMl;
     setWaterMl(after);
-    say(after >= settings.waterGoalMl && waterMl < settings.waterGoalMl ? 'water_goal' : 'water_logged', 'happy');
+    const goal = settings.waterGoalMl;
+    const glassesAfter = Math.floor(after / settings.glassMl);
+    const goalGlasses = Math.round(goal / settings.glassMl);
+    const vars = { glasses: glassesAfter, goal: goalGlasses, left: Math.max(0, goalGlasses - glassesAfter) };
+    const crossed = (mark: number) => waterMl < mark && after >= mark;
+    const event: PersonalityEvent = crossed(goal) ? 'water_goal'
+      : after > goal ? 'water_over'
+      : goalGlasses - glassesAfter === 1 ? 'water_almost'
+      : crossed(goal / 2) ? 'water_half'
+      : 'water_logged';
+    say(event, event === 'water_logged' ? 'neutral' : 'happy', vars);
   }
 
   const top = isDesktop ? 0 : insets.top;

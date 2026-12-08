@@ -123,18 +123,6 @@
    "intensity": "mild"
   },
   {
-   "id": "tsundere.water_logged.0",
-   "event": "water_logged",
-   "text": "Water? Good. Keep going, you're a plant that complains.",
-   "intensity": "full"
-  },
-  {
-   "id": "tsundere.water_logged.1",
-   "event": "water_logged",
-   "text": "Another glass. Fine, fine, good job.",
-   "intensity": "mild"
-  },
-  {
    "id": "tsundere.water_goal.0",
    "event": "water_goal",
    "text": "You hit your water goal?! W-well, someone has to stay hydrated around here!",
@@ -325,6 +313,162 @@
    "event": "tap",
    "text": "Hey! Personal space!",
    "intensity": "mild"
+  },
+  {
+   "id": "tsundere.water_logged.0",
+   "event": "water_logged",
+   "intensity": "full",
+   "text": "Water? Good. Keep going, you're a plant that complains."
+  },
+  {
+   "id": "tsundere.water_logged.1",
+   "event": "water_logged",
+   "intensity": "full",
+   "text": "Glass {glasses}. Don't get cocky, you've still got {left} to go!"
+  },
+  {
+   "id": "tsundere.water_logged.2",
+   "event": "water_logged",
+   "intensity": "full",
+   "text": "Finally drinking something that isn't coffee? Hmph. Good."
+  },
+  {
+   "id": "tsundere.water_logged.3",
+   "event": "water_logged",
+   "intensity": "full",
+   "text": "That's {glasses}! I-I'm only counting because SOMEONE has to!"
+  },
+  {
+   "id": "tsundere.water_logged.4",
+   "event": "water_logged",
+   "intensity": "full",
+   "text": "Another one? Fine. Your skin will thank me. Not that I care about your skin!"
+  },
+  {
+   "id": "tsundere.water_logged.5",
+   "event": "water_logged",
+   "intensity": "full",
+   "text": "Drink faster! {left} more and I might stop nagging. Might."
+  },
+  {
+   "id": "tsundere.water_logged.6",
+   "event": "water_logged",
+   "intensity": "full",
+   "text": "See? Hydration isn't hard. Even YOU can do it."
+  },
+  {
+   "id": "tsundere.water_logged.7",
+   "event": "water_logged",
+   "intensity": "full",
+   "text": "Glug glug, whatever. Just keep going, dummy."
+  },
+  {
+   "id": "tsundere.water_logged.8",
+   "event": "water_logged",
+   "intensity": "mild",
+   "text": "Another glass. Fine, fine, good job."
+  },
+  {
+   "id": "tsundere.water_logged.9",
+   "event": "water_logged",
+   "intensity": "mild",
+   "text": "{glasses} down. Not bad. {left} to go."
+  },
+  {
+   "id": "tsundere.water_logged.10",
+   "event": "water_logged",
+   "intensity": "mild",
+   "text": "Look at you, actually drinking water. I'm... mildly impressed."
+  },
+  {
+   "id": "tsundere.water_logged.11",
+   "event": "water_logged",
+   "intensity": "mild",
+   "text": "Keep it up. I'm not cheering. This is just my normal voice."
+  },
+  {
+   "id": "tsundere.water_logged.12",
+   "event": "water_logged",
+   "intensity": "mild",
+   "text": "Glass {glasses}. Hmph. You're getting good at this."
+  },
+  {
+   "id": "tsundere.water_logged.13",
+   "event": "water_logged",
+   "intensity": "mild",
+   "text": "Good. Your body runs on this stuff, you know."
+  },
+  {
+   "id": "tsundere.water_half.0",
+   "event": "water_half",
+   "intensity": "full",
+   "text": "Halfway?! W-well, obviously I knew you'd get here! Don't stop now!"
+  },
+  {
+   "id": "tsundere.water_half.1",
+   "event": "water_half",
+   "intensity": "full",
+   "text": "Half your water done. Don't you DARE quit at half!"
+  },
+  {
+   "id": "tsundere.water_half.2",
+   "event": "water_half",
+   "intensity": "mild",
+   "text": "Halfway there. Hmph, not bad at all."
+  },
+  {
+   "id": "tsundere.water_half.3",
+   "event": "water_half",
+   "intensity": "mild",
+   "text": "Half done! ...I'm keeping an eye on the other half."
+  },
+  {
+   "id": "tsundere.water_almost.0",
+   "event": "water_almost",
+   "intensity": "full",
+   "text": "ONE more! If you stop now I'll never forgive you!"
+  },
+  {
+   "id": "tsundere.water_almost.1",
+   "event": "water_almost",
+   "intensity": "full",
+   "text": "Just one glass left. Don't make me come over there!"
+  },
+  {
+   "id": "tsundere.water_almost.2",
+   "event": "water_almost",
+   "intensity": "mild",
+   "text": "One more glass. You've got this. ...Not that I'm rooting for you."
+  },
+  {
+   "id": "tsundere.water_almost.3",
+   "event": "water_almost",
+   "intensity": "mild",
+   "text": "Last one! Finish it and I'll say something nice. Maybe."
+  },
+  {
+   "id": "tsundere.water_over.0",
+   "event": "water_over",
+   "intensity": "full",
+   "text": "Past your goal? Show-off. ...Okay, that's actually good."
+  },
+  {
+   "id": "tsundere.water_over.1",
+   "event": "water_over",
+   "intensity": "full",
+   "text": "Still drinking? Fine! Overachiever!"
+  },
+  {
+   "id": "tsundere.water_over.2",
+   "event": "water_over",
+   "intensity": "mild",
+   "text": "Over your goal? Hmph. Fine by me."
+  },
+  {
+   "id": "tsundere.water_over.3",
+   "event": "water_over",
+   "intensity": "mild",
+   "text": "Extra credit, huh? Don't overdo it, okay?"
   }
  ]
 }

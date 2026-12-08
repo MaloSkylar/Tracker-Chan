@@ -48,11 +48,6 @@
    "text": "ALL your meds today! You're incredible!"
   },
   {
-   "id": "deredere.water_logged.0",
-   "event": "water_logged",
-   "text": "Glug glug! Good job!"
-  },
-  {
    "id": "deredere.water_goal.0",
    "event": "water_goal",
    "text": "Water goal complete! You're glowing!"
@@ -138,6 +133,76 @@
    "id": "deredere.tap.1",
    "event": "tap",
    "text": "Boop! Right back at you!"
+  },
+  {
+   "id": "deredere.water_logged.0",
+   "event": "water_logged",
+   "text": "Glug glug! Good job!"
+  },
+  {
+   "id": "deredere.water_logged.1",
+   "event": "water_logged",
+   "text": "Glass number {glasses}! You're doing amazing!"
+  },
+  {
+   "id": "deredere.water_logged.2",
+   "event": "water_logged",
+   "text": "Yay, water! Your body says thank you~"
+  },
+  {
+   "id": "deredere.water_logged.3",
+   "event": "water_logged",
+   "text": "{left} more to go! I believe in you!"
+  },
+  {
+   "id": "deredere.water_logged.4",
+   "event": "water_logged",
+   "text": "Another one! You're on a roll!"
+  },
+  {
+   "id": "deredere.water_logged.5",
+   "event": "water_logged",
+   "text": "Look at you, staying hydrated! I'm so proud!"
+  },
+  {
+   "id": "deredere.water_logged.6",
+   "event": "water_logged",
+   "text": "Sip sip hooray!"
+  },
+  {
+   "id": "deredere.water_logged.7",
+   "event": "water_logged",
+   "text": "Water buddy high five!"
+  },
+  {
+   "id": "deredere.water_half.0",
+   "event": "water_half",
+   "text": "HALFWAY! You're incredible!"
+  },
+  {
+   "id": "deredere.water_half.1",
+   "event": "water_half",
+   "text": "Half your water done! Let's keep going together~"
+  },
+  {
+   "id": "deredere.water_almost.0",
+   "event": "water_almost",
+   "text": "Just ONE more! You've totally got this!"
+  },
+  {
+   "id": "deredere.water_almost.1",
+   "event": "water_almost",
+   "text": "So close! One more glass!"
+  },
+  {
+   "id": "deredere.water_over.0",
+   "event": "water_over",
+   "text": "Above and beyond! You're a hydration hero!"
+  },
+  {
+   "id": "deredere.water_over.1",
+   "event": "water_over",
+   "text": "Extra water?! You're amazing!"
   }
  ]
 }
