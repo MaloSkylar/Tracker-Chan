@@ -194,7 +194,8 @@
     "take": "Take",
     "snooze": "Snooze 10 min",
     "channel": "Medication reminders",
-    "criticalChannel": "Critical medication reminders"
+    "criticalChannel": "Critical medication reminders",
+    "private": "Time for your reminder."
   },
   "starterRoutines": {
     "fullBody": "Full body basics",

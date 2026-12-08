@@ -33,7 +33,8 @@ export async function setupNotifications(labels: { take: string; snooze: string;
     });
   }
   await Notifications.setNotificationCategoryAsync(CATEGORY_DOSE, [
-    { identifier: ACTION_TAKE, buttonTitle: labels.take, options: { opensAppToForeground: false } },
+    // Take opens the app: it logs reliably even if the app was closed, and she gets to react.
+    { identifier: ACTION_TAKE, buttonTitle: labels.take, options: { opensAppToForeground: true } },
     { identifier: ACTION_SNOOZE, buttonTitle: labels.snooze, options: { opensAppToForeground: false } },
   ]);
 }
@@ -45,30 +46,4 @@ export async function ensurePermission(): Promise<boolean> {
     ios: { allowAlert: true, allowBadge: true, allowSound: true },
   });
   return asked.granted;
-}
-
-/** Schedules a daily dose reminder whose body is a personality line. Returns the notification id. */
-export async function scheduleDailyDose(opts: {
-  title: string;
-  body: string;
-  hour: number;
-  minute: number;
-  medicationId: string;
-  critical?: boolean;
-}) {
-  return Notifications.scheduleNotificationAsync({
-    content: {
-      title: opts.title,
-      body: opts.body,
-      categoryIdentifier: CATEGORY_DOSE,
-      data: { medicationId: opts.medicationId },
-      sound: true,
-    },
-    trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.DAILY,
-      hour: opts.hour,
-      minute: opts.minute,
-      channelId: opts.critical ? CHANNEL_MEDS_CRITICAL : CHANNEL_MEDS,
-    },
-  });
 }

@@ -11,9 +11,3 @@ export async function setupNotifications(_labels: { take: string; snooze: string
 export async function ensurePermission(): Promise<boolean> {
   return false;
 }
-
-export async function scheduleDailyDose(_opts: {
-  title: string; body: string; hour: number; minute: number; medicationId: string; critical?: boolean;
-}): Promise<string | null> {
-  return null;
-}

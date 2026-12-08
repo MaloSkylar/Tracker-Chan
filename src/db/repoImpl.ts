@@ -30,6 +30,8 @@ const unitsOf = (log: Pick<DoseLog, 'amount'>) => log.amount ?? 1;
 const counts = (s: DoseStatus | null | undefined) => s === 'taken' || s === 'taken_late';
 
 export function createRepo(store: Store): Repo {
+  const listeners = new Set<() => void>();
+  const emit = () => listeners.forEach((fn) => fn());
   async function listMeds(): Promise<MedWithSchedule[]> {
     const [meds, schedules] = await Promise.all([
       store.all<Medication>('medications'),
@@ -191,6 +193,13 @@ export function createRepo(store: Store): Repo {
       return logs.filter((l) => l.scheduled_for === null && l.taken_at).map((l) => ({ medication_id: l.medication_id, taken_at: l.taken_at! }));
     },
 
+    doseLogs: (from, to) => logsBetween(startOfDay(from), startOfDay(addDays(to, 1))),
+
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+
     async history(from, to) {
       const start = startOfDay(from);
       const end = addDays(startOfDay(to), 1);
@@ -239,5 +248,15 @@ export function createRepo(store: Store): Repo {
       return rows.sort((a, b) => a.measured_at.localeCompare(b.measured_at));
     },
   };
+  // Every write notifies listeners (reminders re-plan, screens refresh).
+  const writes = ['addMedication', 'updateMedication', 'deleteMedication', 'refill', 'setDoseStatus', 'logPrn', 'addWater', 'logMood', 'addBodyMetric'] as const;
+  for (const name of writes) {
+    const fn = repo[name] as (...args: unknown[]) => Promise<unknown>;
+    (repo as unknown as Record<string, unknown>)[name] = async (...args: unknown[]) => {
+      const result = await fn(...args);
+      emit();
+      return result;
+    };
+  }
   return repo;
 }

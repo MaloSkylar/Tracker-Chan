@@ -11,6 +11,7 @@ import { dayKey } from '@/db/schedule';
 import type { DoseTime, ScheduleConfig, ScheduleKind } from '@/db/types';
 import { getBank } from '@/personality/banks';
 import { pickLine, fillVars } from '@/personality/engine';
+import { ensurePermission } from '@/services/notifications';
 import { useSettings } from '@/state/settings';
 
 const FORMS = ['pill', 'capsule', 'liquid', 'injection', 'inhaler', 'patch', 'drops', 'cream', 'other'] as const;
@@ -122,6 +123,8 @@ export default function MedEditor() {
     };
     if (isNew) await repo.addMedication(med, toConfig(d), d.reminder);
     else await repo.updateMedication(id, med, toConfig(d), d.reminder);
+    // Adding a med is the natural moment to ask for notification permission.
+    if (d.kind !== 'prn') void ensurePermission();
     close();
   }
 

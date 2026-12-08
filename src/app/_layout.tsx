@@ -14,6 +14,7 @@ import '@/i18n';
 import { DataProvider } from '@/db/DataProvider';
 import { EngineProvider } from '@/engine/EngineProvider';
 import { setupNotifications } from '@/services/notifications';
+import { ReminderSync } from '@/services/ReminderSync';
 import { initSentry, Sentry } from '@/services/sentry';
 import { SettingsProvider, useSettings } from '@/state/settings';
 
@@ -42,6 +43,7 @@ function Shell() {
   return (
     <>
       <StatusBar style={theme.dark ? 'light' : 'dark'} />
+      <ReminderSync />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.background } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="memories" options={{ presentation: 'modal' }} />

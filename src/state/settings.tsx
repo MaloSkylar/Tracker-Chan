@@ -14,6 +14,10 @@ export interface Settings {
   language: SupportedLanguage;
   waterGoalMl: number;
   glassMl: number;
+  onboarded: boolean;
+  appLock: boolean;
+  weightUnit: 'lb' | 'kg';
+  restSeconds: number;
 }
 
 // Template names from the spec; users can rename.
@@ -26,6 +30,10 @@ const defaults: Settings = {
   language: deviceLanguage(),
   waterGoalMl: 2000,
   glassMl: 250,
+  onboarded: false,
+  appLock: false,
+  weightUnit: 'lb',
+  restSeconds: 90,
 };
 
 const KEY = 'settings.v1';

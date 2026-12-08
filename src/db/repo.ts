@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 
-import type { DoseStatus, Medication, ScheduleConfig } from './types';
+import type { DoseLog, DoseStatus, Medication, ScheduleConfig } from './types';
 
 export type MedInput = Pick<Medication, 'name' | 'dose_amount' | 'dose_unit' | 'form'> &
   Partial<Pick<Medication, 'color' | 'notes' | 'food_rule' | 'count_remaining' | 'refill_threshold' | 'start_date' | 'end_date'>> & {
@@ -63,6 +63,7 @@ export interface Repo {
   prnStatus(med: MedWithSchedule): Promise<PrnStatus>;
   prnLogs(from: Date, to: Date): Promise<{ medication_id: string; taken_at: string }[]>;
   history(from: Date, to: Date): Promise<DaySummary[]>;
+  doseLogs(from: Date, to: Date): Promise<DoseLog[]>;
 
   // Water and mood
   addWater(amountMl: number): Promise<void>;
@@ -75,6 +76,9 @@ export interface Repo {
   // Body
   addBodyMetric(metric: string, value: number, unit: string, at?: Date): Promise<void>;
   bodyMetrics(metric: string): Promise<{ value: number; unit: string; measured_at: string }[]>;
+
+  /** Called after any write, so reminders and screens can refresh. Returns an unsubscribe function. */
+  subscribe(fn: () => void): () => void;
 }
 
 export const RepoContext = createContext<Repo | null>(null);
