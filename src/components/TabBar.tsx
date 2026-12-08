@@ -1,3 +1,4 @@
+import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,18 +13,14 @@ const iconFor: Record<string, string> = {
   index: icons.home, meds: icons.pill, workouts: icons.dumbbell, progress: icons.chart, settings: icons.gear,
 };
 
-interface Props {
-  state: { index: number; routes: { key: string; name: string }[] };
-  descriptors: Record<string, { options: { title?: string } }>;
-  navigation: { navigate: (name: string) => void };
-}
+type Props = BottomTabBarProps;
 
 export function TabBar(props: Props) {
   const { isDesktop } = useLayout();
   return isDesktop ? <SideBar {...props} /> : <BottomBar {...props} />;
 }
 
-function BottomBar({ state, descriptors, navigation }: Props) {
+function BottomBar({ state, descriptors, navigateToTab }: Props) {
   const t = useSettings().theme;
   const insets = useSafeAreaInsets();
   return (
@@ -35,7 +32,7 @@ function BottomBar({ state, descriptors, navigation }: Props) {
           const label = descriptors[route.key]?.options.title ?? route.name;
           return (
             <Pressable key={route.key} accessibilityRole="tab" accessibilityState={{ selected: focused }} accessibilityLabel={label}
-              onPress={() => navigation.navigate(route.name)} style={styles.item}>
+              onPress={() => navigateToTab(route.key)} style={styles.item}>
               <Icon d={iconFor[route.name] ?? icons.home} color={color} />
               <Text style={{ fontFamily: focused ? fonts.heavy : fonts.bold, fontSize: 11, color }}>{label}</Text>
             </Pressable>
@@ -46,7 +43,7 @@ function BottomBar({ state, descriptors, navigation }: Props) {
   );
 }
 
-function SideBar({ state, descriptors, navigation }: Props) {
+function SideBar({ state, descriptors, navigateToTab }: Props) {
   const { theme, settings } = useSettings();
   const c = theme.colors;
   return (
@@ -61,7 +58,7 @@ function SideBar({ state, descriptors, navigation }: Props) {
           const label = descriptors[route.key]?.options.title ?? route.name;
           return (
             <Pressable key={route.key} accessibilityRole="tab" accessibilityState={{ selected: focused }} accessibilityLabel={label}
-              onPress={() => navigation.navigate(route.name)}
+              onPress={() => navigateToTab(route.key)}
               style={(s) => [styles.sideItem, { backgroundColor: focused ? c.accent : (s as { hovered?: boolean }).hovered ? c.cardAlt : 'transparent' }]}>
               <View style={styles.sideItemInner}>
                 <Icon d={iconFor[route.name] ?? icons.home} color={color} />
