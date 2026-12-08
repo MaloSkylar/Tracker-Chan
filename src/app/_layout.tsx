@@ -51,6 +51,7 @@ function Shell() {
         <Stack.Screen name="history" />
         <Stack.Screen name="workout/[id]" />
         <Stack.Screen name="routine/[id]" />
+        <Stack.Screen name="export" />
       </Stack>
     </>
   );

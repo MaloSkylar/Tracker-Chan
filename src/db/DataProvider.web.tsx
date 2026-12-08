@@ -2,7 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 
 import { RepoContext } from './repo';
 import { createRepo } from './repoImpl';
-import { sampleMeds } from './sample';
+import { sampleMeds, seedSampleHistory } from './sample';
 import { createWebStore, webStoreIsEmpty } from './webStore';
 
 /**
@@ -11,9 +11,15 @@ import { createWebStore, webStoreIsEmpty } from './webStore';
  */
 function createWebRepo() {
   const fresh = webStoreIsEmpty();
-  const repo = createRepo(createWebStore());
-  // Sample meds on first visit so testing on the web doesn't start empty.
-  if (fresh) void (async () => { for (const [med, schedule] of sampleMeds) await repo.addMedication(med, schedule); })();
+  const store = createWebStore();
+  const repo = createRepo(store);
+  // Sample meds and a few weeks of history on first visit, so testing on the web doesn't start empty.
+  if (fresh) {
+    void (async () => {
+      for (const [med, schedule] of sampleMeds) await repo.addMedication(med, schedule);
+      await seedSampleHistory(repo, store);
+    })().catch((e: unknown) => console.error('Sample data failed', e));
+  }
   return repo;
 }
 

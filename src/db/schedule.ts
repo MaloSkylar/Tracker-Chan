@@ -100,8 +100,10 @@ export const isLate = (scheduledFor: string, at = new Date()) => at.getTime() - 
 
 function active(med: MedWithSchedule, day: Date): boolean {
   const key = dayKey(day);
-  const { start_date, end_date } = med.medication;
+  const { start_date, end_date, created_at } = med.medication;
   if (start_date && key < start_date.slice(0, 10)) return false;
+  // Nothing is owed for days before the med was added, so a new med doesn't arrive with a month of "missed".
+  if (typeof created_at === 'string' && key < dayKey(new Date(created_at))) return false;
   if (end_date && key > end_date.slice(0, 10)) return false;
   return true;
 }

@@ -38,7 +38,8 @@
       "expo-sqlite",
       "expo-localization",
       "expo-secure-store",
-      "@sentry/react-native"
+      "@sentry/react-native",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,
