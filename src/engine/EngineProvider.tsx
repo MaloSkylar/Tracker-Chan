@@ -8,9 +8,11 @@ import { useSettings } from '@/state/settings';
 
 import { LEVEL_KEYS, levelFor, levelProgress } from './bond';
 import { rollDay } from './day';
-import { answerCheckin, direct, type DirectorInput } from './director';
+import { answerCheckin, direct, speak, type DirectorInput } from './director';
 import { dayKey } from './rng';
 import { addRawXp, applyEvent, migrateState, newState } from './simulate';
+import type { PersonalityEvent } from '@/personality/types';
+
 import type { Beat, CharacterState, EngineEvent, Session } from './types';
 import { currentWeather, WEATHER_ENABLED } from './weather';
 
@@ -33,6 +35,8 @@ interface EngineCtx {
   hasMore: boolean;
   advance: () => void;
   dispatch: (event: EngineEvent) => void;
+  /** Has her say one line for an event (no XP or mood change) and returns it. */
+  say: (event: PersonalityEvent, vars?: Record<string, string | number>) => Beat | null;
   answer: (choiceId: string) => void;
   setPetName: (name: string | null) => void;
   forgetFact: (key: string) => void;
@@ -141,6 +145,13 @@ export function EngineProvider({ children }: { children: ReactNode }) {
       hasMore: index < beats.length - 1,
       advance: () => setSnap((cur) => (cur && cur.index < cur.beats.length - 1 ? { ...cur, index: cur.index + 1 } : cur)),
       dispatch: run,
+      say: (event, vars) => {
+        const s = stateRef.current;
+        if (!s) return null;
+        const beat = speak(makeInput(s, new Date()), event, vars);
+        if (beat) commit(s, [beat]);
+        return beat;
+      },
       answer: (choiceId) => {
         const s = stateRef.current;
         const current = beats[index];

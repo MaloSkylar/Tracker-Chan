@@ -45,6 +45,8 @@ function Shell() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.background } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="memories" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="med/[id]" />
+        <Stack.Screen name="history" />
       </Stack>
     </>
   );

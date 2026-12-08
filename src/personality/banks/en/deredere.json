@@ -1001,6 +1001,51 @@
    "id": "deredere.weather_clear.x1",
    "event": "weather_clear",
    "text": "Sunny day! Let's go for a walk!"
+  },
+  {
+   "id": "deredere.prn_too_soon.0",
+   "event": "prn_too_soon",
+   "text": "Ah, wait! It's too soon for more {med}! Let's wait a little, okay?"
+  },
+  {
+   "id": "deredere.prn_too_soon.1",
+   "event": "prn_too_soon",
+   "text": "Not yet~ your last {med} was too recent! Water and a cozy rest first!"
+  },
+  {
+   "id": "deredere.prn_too_soon.2",
+   "event": "prn_too_soon",
+   "text": "Hold on! Let's give your body a bit more time before more {med}!"
+  },
+  {
+   "id": "deredere.refill_low.0",
+   "event": "refill_low",
+   "text": "Only {count} {med} left! Let's get a refill soon~"
+  },
+  {
+   "id": "deredere.refill_low.1",
+   "event": "refill_low",
+   "text": "Your {med} is running low! {count} left!"
+  },
+  {
+   "id": "deredere.refill_low.2",
+   "event": "refill_low",
+   "text": "Refill time soon! {count} {med} left~"
+  },
+  {
+   "id": "deredere.refilled.0",
+   "event": "refilled",
+   "text": "Yay, all stocked up!"
+  },
+  {
+   "id": "deredere.refilled.1",
+   "event": "refilled",
+   "text": "Refilled! You're so good at taking care of yourself!"
+  },
+  {
+   "id": "deredere.refilled.2",
+   "event": "refilled",
+   "text": "Restocked! Great job~"
   }
  ]
 }

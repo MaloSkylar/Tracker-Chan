@@ -1052,6 +1052,51 @@
    "id": "kuudere.weather_clear.x1",
    "event": "weather_clear",
    "text": "Clear skies. Tonight will be good for stargazing."
+  },
+  {
+   "id": "kuudere.prn_too_soon.0",
+   "event": "prn_too_soon",
+   "text": "{med} again would be too soon. Please wait."
+  },
+  {
+   "id": "kuudere.prn_too_soon.1",
+   "event": "prn_too_soon",
+   "text": "The gap since your last {med} is too short. I'd wait."
+  },
+  {
+   "id": "kuudere.prn_too_soon.2",
+   "event": "prn_too_soon",
+   "text": "Too early for {med}. Water and rest first."
+  },
+  {
+   "id": "kuudere.refill_low.0",
+   "event": "refill_low",
+   "text": "{count} {med} remaining. Refill soon."
+  },
+  {
+   "id": "kuudere.refill_low.1",
+   "event": "refill_low",
+   "text": "Your {med} supply is low. {count} left."
+  },
+  {
+   "id": "kuudere.refill_low.2",
+   "event": "refill_low",
+   "text": "Reminder: {med} refill. {count} remaining."
+  },
+  {
+   "id": "kuudere.refilled.0",
+   "event": "refilled",
+   "text": "Refilled. Good planning."
+  },
+  {
+   "id": "kuudere.refilled.1",
+   "event": "refilled",
+   "text": "Supply restored. Noted."
+  },
+  {
+   "id": "kuudere.refilled.2",
+   "event": "refilled",
+   "text": "Restocked. ...I feel calmer."
   }
  ]
 }

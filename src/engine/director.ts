@@ -50,6 +50,7 @@ const EXPRESSION: Partial<Record<PersonalityEvent, Expression>> = {
   workout_done: 'proud', personal_best: 'proud', streak_milestone: 'proud',
   tap: 'flustered', level_up: 'flustered', care_checkin: 'worried', return_after_gap: 'happy',
   checkin_skip: 'neutral', memory_intro: 'happy', pet_name_ask: 'flustered', birthday_hers: 'happy',
+  prn_too_soon: 'worried', refill_low: 'worried', refilled: 'happy',
   weather_rain: 'neutral', weather_snow: 'happy', weather_heat: 'worried', weather_cold: 'worried', weather_clear: 'happy',
 };
 

@@ -13,12 +13,42 @@ export type ScheduleConfig =
   | { kind: 'prn'; maxPerDay?: number; minGapHours?: number };
 
 export interface Medication {
+  [key: string]: string | number | null;
   id: string;
   name: string;
   dose_amount: number | null;
   dose_unit: string | null;
   form: string;
+  color: string | null;
+  notes: string | null;
+  food_rule: string | null; // with_food | empty_stomach | null
   critical: number;
   track_count: number;
   count_remaining: number | null;
+  refill_threshold: number | null; // days of supply left when she reminds you
+  start_date: string | null;
+  end_date: string | null;
+}
+
+export interface MedScheduleRow {
+  [key: string]: string | number | null;
+  id: string;
+  medication_id: string;
+  kind: string;
+  config: string; // JSON ScheduleConfig
+  escalation_minutes: number;
+  escalation_max: number;
+}
+
+export type DoseStatus = 'taken' | 'taken_late' | 'skipped' | 'missed';
+
+export interface DoseLog {
+  [key: string]: string | number | null;
+  id: string;
+  medication_id: string;
+  scheduled_for: string | null; // null for as-needed doses
+  status: DoseStatus;
+  taken_at: string | null;
+  amount: number | null;
+  skip_reason: string | null;
 }

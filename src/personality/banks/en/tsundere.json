@@ -1711,6 +1711,78 @@
    "event": "weather_clear",
    "text": "Nice day out. Maybe take a walk? Just a suggestion.",
    "intensity": "mild"
+  },
+  {
+   "id": "tsundere.prn_too_soon.0",
+   "event": "prn_too_soon",
+   "text": "Hey! {med} again already? It's too soon. Drink some water and wait it out, okay? ...I'm not being bossy. I'm being right.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.prn_too_soon.1",
+   "event": "prn_too_soon",
+   "text": "Too soon for more {med}, dummy! Your body needs time. I'll tell you when.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.prn_too_soon.2",
+   "event": "prn_too_soon",
+   "text": "It's a little early for another {med}. Can you wait a bit? For me?",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.prn_too_soon.3",
+   "event": "prn_too_soon",
+   "text": "Another {med} this soon isn't a great idea. Give it some time.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.refill_low.0",
+   "event": "refill_low",
+   "text": "You've only got {count} {med} left! Refill it before I have to yell!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.refill_low.1",
+   "event": "refill_low",
+   "text": "{med} is running low. {count} left. Don't make me remind you twice!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.refill_low.2",
+   "event": "refill_low",
+   "text": "Heads up: {count} {med} left. Time to refill soon.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.refill_low.3",
+   "event": "refill_low",
+   "text": "Only {count} {med} left. Maybe grab a refill this week?",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.refilled.0",
+   "event": "refilled",
+   "text": "Refilled? Good. See, you CAN plan ahead!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.refilled.1",
+   "event": "refilled",
+   "text": "Stocked up! Hmph. Responsible. I like that.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.refilled.2",
+   "event": "refilled",
+   "text": "Nice, all stocked up. One less worry.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.refilled.3",
+   "event": "refilled",
+   "text": "Refilled. Good job thinking ahead.",
+   "intensity": "mild"
   }
  ]
 }

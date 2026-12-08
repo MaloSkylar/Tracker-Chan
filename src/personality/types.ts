@@ -12,6 +12,7 @@ export type PersonalityEvent =
   | 'streak_milestone' | 'greeting_morning' | 'greeting_afternoon' | 'greeting_evening' | 'greeting_night'
   | 'return_after_gap' | 'tap'
   // Heartbeat engine events
+  | 'prn_too_soon' | 'refill_low' | 'refilled'
   | 'level_up' | 'care_checkin' | 'checkin_skip' | 'memory_intro' | 'pet_name_ask' | 'birthday_hers'
   | 'weather_rain' | 'weather_snow' | 'weather_heat' | 'weather_cold' | 'weather_clear';
 
