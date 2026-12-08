@@ -1,6 +1,6 @@
 {
  "personality": "kuudere",
- "version": 1,
+ "version": 2,
  "lines": [
   {
    "id": "kuudere.dose_due.0",
@@ -223,6 +223,835 @@
    "id": "kuudere.water_over.1",
    "event": "water_over",
    "text": "More than enough. Good."
+  },
+  {
+   "id": "kuudere.dose_due.x1",
+   "event": "dose_due",
+   "text": "{name}. {med}. Now is optimal."
+  },
+  {
+   "id": "kuudere.dose_due.x2",
+   "event": "dose_due",
+   "text": "It's time for your {med}. I'll wait."
+  },
+  {
+   "id": "kuudere.dose_due.x3",
+   "event": "dose_due",
+   "text": "{med}. Consistency is the whole point."
+  },
+  {
+   "id": "kuudere.dose_due.x4",
+   "event": "dose_due",
+   "text": "Your {med} is due. ...I've been watching the clock for you."
+  },
+  {
+   "id": "kuudere.dose_due.x5",
+   "event": "dose_due",
+   "text": "{med}, {pet}. I'd like you to take it. For me.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.dose_due.x6",
+   "event": "dose_due",
+   "text": "{med} time. Have it with water, not {fact_drink}. Absorption is better.",
+   "needsFact": "drink"
+  },
+  {
+   "id": "kuudere.dose_due.x7",
+   "event": "dose_due",
+   "text": "{med}. ...You told me this matters. So it matters to me.",
+   "needsFact": "why"
+  },
+  {
+   "id": "kuudere.dose_taken.x1",
+   "event": "dose_taken",
+   "text": "Recorded."
+  },
+  {
+   "id": "kuudere.dose_taken.x2",
+   "event": "dose_taken",
+   "text": "On schedule. Good."
+  },
+  {
+   "id": "kuudere.dose_taken.x3",
+   "event": "dose_taken",
+   "text": "Taken. Thank you."
+  },
+  {
+   "id": "kuudere.dose_taken.x4",
+   "event": "dose_taken",
+   "text": "That's one more data point in your favor."
+  },
+  {
+   "id": "kuudere.dose_taken.x5",
+   "event": "dose_taken",
+   "text": "...I'm glad."
+  },
+  {
+   "id": "kuudere.dose_taken.x6",
+   "event": "dose_taken",
+   "text": "Taken. I feel calmer when you do that. ...Odd, isn't it.",
+   "minBond": 4
+  },
+  {
+   "id": "kuudere.dose_taken.x7",
+   "event": "dose_taken",
+   "text": "Good, {pet}. ...That's all. I just wanted to say your name.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.dose_taken.x8",
+   "event": "dose_taken",
+   "text": "Taken. My notebook has a whole page of checkmarks for you. ...Don't ask to see it.",
+   "minBond": 4,
+   "tone": "warm"
+  },
+  {
+   "id": "kuudere.dose_taken_late.x1",
+   "event": "dose_taken_late",
+   "text": "Late. Still counts."
+  },
+  {
+   "id": "kuudere.dose_taken_late.x2",
+   "event": "dose_taken_late",
+   "text": "Taken, a little late. Next time I'll remind you earlier."
+  },
+  {
+   "id": "kuudere.dose_taken_late.x3",
+   "event": "dose_taken_late",
+   "text": "Delayed, but done. I'll adjust my expectations. Not lower. Just adjusted."
+  },
+  {
+   "id": "kuudere.dose_taken_late.x4",
+   "event": "dose_taken_late",
+   "text": "Late, {pet}. I was... watching the clock.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.dose_missed_1.x1",
+   "event": "dose_missed_1",
+   "text": "{med} is still waiting."
+  },
+  {
+   "id": "kuudere.dose_missed_1.x2",
+   "event": "dose_missed_1",
+   "text": "You haven't taken your {med}."
+  },
+  {
+   "id": "kuudere.dose_missed_1.x3",
+   "event": "dose_missed_1",
+   "text": "Reminder: {med}. I'll keep reminding."
+  },
+  {
+   "id": "kuudere.dose_missed_1.x4",
+   "event": "dose_missed_1",
+   "text": "{pet}. Your {med}. Please.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.dose_missed_2.x1",
+   "event": "dose_missed_2",
+   "text": "{name}. Your {med} is overdue."
+  },
+  {
+   "id": "kuudere.dose_missed_2.x2",
+   "event": "dose_missed_2",
+   "text": "It's been a while since your {med} was due. I'm noticing."
+  },
+  {
+   "id": "kuudere.dose_missed_2.x3",
+   "event": "dose_missed_2",
+   "text": "Is something wrong? Your {med} hasn't been taken."
+  },
+  {
+   "id": "kuudere.dose_missed_3.x1",
+   "event": "dose_missed_3",
+   "text": "{name}. I'm worried. Take your {med}. Please."
+  },
+  {
+   "id": "kuudere.dose_missed_3.x2",
+   "event": "dose_missed_3",
+   "text": "This is important. I wouldn't repeat myself otherwise. {med}."
+  },
+  {
+   "id": "kuudere.dose_missed_3.x3",
+   "event": "dose_missed_3",
+   "text": "I need you to be okay, {pet}. Please take your {med}.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.all_doses_done.x1",
+   "event": "all_doses_done",
+   "text": "Every dose today. Complete."
+  },
+  {
+   "id": "kuudere.all_doses_done.x2",
+   "event": "all_doses_done",
+   "text": "All taken. A clean day of data."
+  },
+  {
+   "id": "kuudere.all_doses_done.x3",
+   "event": "all_doses_done",
+   "text": "Everything on schedule. ...I'm proud of you. Quietly."
+  },
+  {
+   "id": "kuudere.all_doses_done.x4",
+   "event": "all_doses_done",
+   "text": "That's all of them. Rest easy."
+  },
+  {
+   "id": "kuudere.all_doses_done.x5",
+   "event": "all_doses_done",
+   "text": "All done, {pet}. ...I like days like this. With you.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.water_logged.x1",
+   "event": "water_logged",
+   "text": "Glass {glasses}. Noted."
+  },
+  {
+   "id": "kuudere.water_logged.x2",
+   "event": "water_logged",
+   "text": "{left} to go. You're on pace."
+  },
+  {
+   "id": "kuudere.water_logged.x3",
+   "event": "water_logged",
+   "text": "Good. Hydration affects everything. Including mood."
+  },
+  {
+   "id": "kuudere.water_logged.x4",
+   "event": "water_logged",
+   "text": "Another glass. I'm keeping count. Obviously."
+  },
+  {
+   "id": "kuudere.water_logged.x5",
+   "event": "water_logged",
+   "text": "Steady intake. That's ideal."
+  },
+  {
+   "id": "kuudere.water_logged.x6",
+   "event": "water_logged",
+   "text": "Glass {glasses}. ...I made tea at the same time. We're drinking together, sort of.",
+   "minBond": 5
+  },
+  {
+   "id": "kuudere.water_logged.x7",
+   "event": "water_logged",
+   "text": "Water over {fact_drink}. A good trade.",
+   "needsFact": "drink"
+  },
+  {
+   "id": "kuudere.water_half.x1",
+   "event": "water_half",
+   "text": "Halfway. Efficient."
+  },
+  {
+   "id": "kuudere.water_half.x2",
+   "event": "water_half",
+   "text": "Fifty percent. Continue."
+  },
+  {
+   "id": "kuudere.water_half.x3",
+   "event": "water_half",
+   "text": "Half your goal. Good timing for the time of day."
+  },
+  {
+   "id": "kuudere.water_almost.x1",
+   "event": "water_almost",
+   "text": "One remaining."
+  },
+  {
+   "id": "kuudere.water_almost.x2",
+   "event": "water_almost",
+   "text": "Nearly there. One more."
+  },
+  {
+   "id": "kuudere.water_almost.x3",
+   "event": "water_almost",
+   "text": "Just one more glass, {name}."
+  },
+  {
+   "id": "kuudere.water_goal.x1",
+   "event": "water_goal",
+   "text": "Goal reached. Well done."
+  },
+  {
+   "id": "kuudere.water_goal.x2",
+   "event": "water_goal",
+   "text": "Water goal complete. ...That makes me happy."
+  },
+  {
+   "id": "kuudere.water_goal.x3",
+   "event": "water_goal",
+   "text": "All of it. Exactly as planned."
+  },
+  {
+   "id": "kuudere.water_goal.x4",
+   "event": "water_goal",
+   "text": "Goal reached, {pet}. ...I'm smiling. You can't see it. But I am.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.water_over.x1",
+   "event": "water_over",
+   "text": "Beyond the goal. That's fine. Don't overdo it."
+  },
+  {
+   "id": "kuudere.water_over.x2",
+   "event": "water_over",
+   "text": "Extra hydration. Acceptable."
+  },
+  {
+   "id": "kuudere.water_over.x3",
+   "event": "water_over",
+   "text": "Over your target. Thorough."
+  },
+  {
+   "id": "kuudere.mood_low.x1",
+   "event": "mood_low",
+   "text": "I see. ...I'll stay here with you."
+  },
+  {
+   "id": "kuudere.mood_low.x2",
+   "event": "mood_low",
+   "text": "That's alright. Hard days don't need explaining."
+  },
+  {
+   "id": "kuudere.mood_low.x3",
+   "event": "mood_low",
+   "text": "Thank you for telling me. Rest, if you can."
+  },
+  {
+   "id": "kuudere.mood_low.x4",
+   "event": "mood_low",
+   "text": "I'm not good with words. But I'm not leaving."
+  },
+  {
+   "id": "kuudere.mood_low.x5",
+   "event": "mood_low",
+   "text": "Some {fact_comfort} might help tonight. You told me it does.",
+   "needsFact": "comfort"
+  },
+  {
+   "id": "kuudere.mood_low.x6",
+   "event": "mood_low",
+   "text": "Come here, {pet}. ...I'll be quiet. I'll just be here.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.mood_low.x7",
+   "event": "mood_low",
+   "text": "I wish I could sit next to you right now. On the roof. Under the stars. It helps me. Maybe it'd help you.",
+   "minBond": 5
+  },
+  {
+   "id": "kuudere.mood_neutral.x1",
+   "event": "mood_neutral",
+   "text": "Neutral. That's a valid state."
+  },
+  {
+   "id": "kuudere.mood_neutral.x2",
+   "event": "mood_neutral",
+   "text": "An average day. Those are most days. They matter too."
+  },
+  {
+   "id": "kuudere.mood_neutral.x3",
+   "event": "mood_neutral",
+   "text": "Okay is okay."
+  },
+  {
+   "id": "kuudere.mood_neutral.x4",
+   "event": "mood_neutral",
+   "text": "Steady. I'll take steady."
+  },
+  {
+   "id": "kuudere.mood_high.x1",
+   "event": "mood_high",
+   "text": "You're happy. ...Good."
+  },
+  {
+   "id": "kuudere.mood_high.x2",
+   "event": "mood_high",
+   "text": "That's good to hear. Really."
+  },
+  {
+   "id": "kuudere.mood_high.x3",
+   "event": "mood_high",
+   "text": "A good day. I'll write that down."
+  },
+  {
+   "id": "kuudere.mood_high.x4",
+   "event": "mood_high",
+   "text": "Your mood is good. Mine improved too. Interesting."
+  },
+  {
+   "id": "kuudere.mood_high.x5",
+   "event": "mood_high",
+   "text": "You're happy, {pet}. That's my favorite data point.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.workout_start.x1",
+   "event": "workout_start",
+   "text": "Begin when ready. Warm up first."
+  },
+  {
+   "id": "kuudere.workout_start.x2",
+   "event": "workout_start",
+   "text": "Workout starting. I'll keep track."
+  },
+  {
+   "id": "kuudere.workout_start.x3",
+   "event": "workout_start",
+   "text": "Go. I'll be here when you're done."
+  },
+  {
+   "id": "kuudere.workout_start.x4",
+   "event": "workout_start",
+   "text": "Good luck, {pet}. ...You don't need it. But good luck.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.set_done.x1",
+   "event": "set_done",
+   "text": "Next."
+  },
+  {
+   "id": "kuudere.set_done.x2",
+   "event": "set_done",
+   "text": "Good set."
+  },
+  {
+   "id": "kuudere.set_done.x3",
+   "event": "set_done",
+   "text": "Rest sixty seconds. Then continue."
+  },
+  {
+   "id": "kuudere.set_done.x4",
+   "event": "set_done",
+   "text": "Your form is improving."
+  },
+  {
+   "id": "kuudere.set_done.x5",
+   "event": "set_done",
+   "text": "Steady."
+  },
+  {
+   "id": "kuudere.personal_best.x1",
+   "event": "personal_best",
+   "text": "{weight} {unit}. A new record. Remarkable."
+  },
+  {
+   "id": "kuudere.personal_best.x2",
+   "event": "personal_best",
+   "text": "Personal best. I underlined it."
+  },
+  {
+   "id": "kuudere.personal_best.x3",
+   "event": "personal_best",
+   "text": "{weight} {unit}. ...You're getting stronger. Measurably."
+  },
+  {
+   "id": "kuudere.personal_best.x4",
+   "event": "personal_best",
+   "text": "New record. I knew the trend line was going up."
+  },
+  {
+   "id": "kuudere.personal_best.x5",
+   "event": "personal_best",
+   "text": "{weight} {unit}, {pet}. ...I'm very proud. I'm saying it out loud.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.workout_done.x1",
+   "event": "workout_done",
+   "text": "Complete. Stretch and hydrate."
+  },
+  {
+   "id": "kuudere.workout_done.x2",
+   "event": "workout_done",
+   "text": "Workout finished. Good work."
+  },
+  {
+   "id": "kuudere.workout_done.x3",
+   "event": "workout_done",
+   "text": "Done. Your consistency is the real achievement."
+  },
+  {
+   "id": "kuudere.workout_done.x4",
+   "event": "workout_done",
+   "text": "Finished. Rest now. Recovery is part of training."
+  },
+  {
+   "id": "kuudere.workout_done.x5",
+   "event": "workout_done",
+   "text": "Done, {pet}. ...You looked strong today.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.workout_done.x6",
+   "event": "workout_done",
+   "text": "Another session. {fact_workout_pref} suits you.",
+   "needsFact": "workout_pref"
+  },
+  {
+   "id": "kuudere.workout_skipped.x1",
+   "event": "workout_skipped",
+   "text": "Skipped. Rest has value too."
+  },
+  {
+   "id": "kuudere.workout_skipped.x2",
+   "event": "workout_skipped",
+   "text": "Understood. We'll resume tomorrow."
+  },
+  {
+   "id": "kuudere.workout_skipped.x3",
+   "event": "workout_skipped",
+   "text": "That's fine. One day doesn't change the trend."
+  },
+  {
+   "id": "kuudere.workout_skipped.x4",
+   "event": "workout_skipped",
+   "text": "Noted. Be kind to yourself today."
+  },
+  {
+   "id": "kuudere.streak_milestone.x1",
+   "event": "streak_milestone",
+   "text": "{streak} days. Uninterrupted."
+  },
+  {
+   "id": "kuudere.streak_milestone.x2",
+   "event": "streak_milestone",
+   "text": "{streak} consecutive days. ...That's beautiful, actually."
+  },
+  {
+   "id": "kuudere.streak_milestone.x3",
+   "event": "streak_milestone",
+   "text": "{streak} days. I've been counting too."
+  },
+  {
+   "id": "kuudere.streak_milestone.x4",
+   "event": "streak_milestone",
+   "text": "{streak} days in a row. Your effort is visible."
+  },
+  {
+   "id": "kuudere.streak_milestone.x5",
+   "event": "streak_milestone",
+   "text": "{streak} days, {pet}. Every one of them with me. ...I treasure that.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.greeting_morning.x1",
+   "event": "greeting_morning",
+   "text": "Good morning. ...I'm still waking up. Tea first."
+  },
+  {
+   "id": "kuudere.greeting_morning.x2",
+   "event": "greeting_morning",
+   "text": "Morning, {name}. Did you sleep?"
+  },
+  {
+   "id": "kuudere.greeting_morning.x3",
+   "event": "greeting_morning",
+   "text": "Good morning. Let's begin quietly."
+  },
+  {
+   "id": "kuudere.greeting_morning.x4",
+   "event": "greeting_morning",
+   "text": "Morning. The sky was clear at dawn. A good sign."
+  },
+  {
+   "id": "kuudere.greeting_morning.x5",
+   "event": "greeting_morning",
+   "text": "Morning... *yawn* ...I stayed up stargazing. Worth it.",
+   "tone": "sleepy"
+  },
+  {
+   "id": "kuudere.greeting_morning.x6",
+   "event": "greeting_morning",
+   "text": "Morning, {pet}. ...I like starting the day with you.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.greeting_morning.x7",
+   "event": "greeting_morning",
+   "text": "Good morning. I made two cups of tea again. ...I think I'm doing it on purpose now.",
+   "minBond": 7
+  },
+  {
+   "id": "kuudere.greeting_morning.x8",
+   "event": "greeting_morning",
+   "text": "Morning. Having your {fact_drink}? I'm on my oolong.",
+   "needsFact": "drink"
+  },
+  {
+   "id": "kuudere.greeting_afternoon.x1",
+   "event": "greeting_afternoon",
+   "text": "Good afternoon. I'm between experiments."
+  },
+  {
+   "id": "kuudere.greeting_afternoon.x2",
+   "event": "greeting_afternoon",
+   "text": "Afternoon. Have you eaten?"
+  },
+  {
+   "id": "kuudere.greeting_afternoon.x3",
+   "event": "greeting_afternoon",
+   "text": "Hello, {name}. Midday check."
+  },
+  {
+   "id": "kuudere.greeting_afternoon.x4",
+   "event": "greeting_afternoon",
+   "text": "Afternoon. The lab is quiet. It's a good time to talk."
+  },
+  {
+   "id": "kuudere.greeting_afternoon.x5",
+   "event": "greeting_afternoon",
+   "text": "Afternoon, {pet}. I was hoping you'd appear.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.greeting_evening.x1",
+   "event": "greeting_evening",
+   "text": "Good evening. The streetlights are on."
+  },
+  {
+   "id": "kuudere.greeting_evening.x2",
+   "event": "greeting_evening",
+   "text": "Evening, {name}. How was your day? ...You can be brief."
+  },
+  {
+   "id": "kuudere.greeting_evening.x3",
+   "event": "greeting_evening",
+   "text": "Evening. I'm about to make tea. Join me. Metaphorically."
+  },
+  {
+   "id": "kuudere.greeting_evening.x4",
+   "event": "greeting_evening",
+   "text": "Hello. Evenings are calmer. I like them."
+  },
+  {
+   "id": "kuudere.greeting_evening.x5",
+   "event": "greeting_evening",
+   "text": "Evening, {pet}. ...I saved this hour for you.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.greeting_night.x1",
+   "event": "greeting_night",
+   "text": "It's late. Shouldn't you be resting?"
+  },
+  {
+   "id": "kuudere.greeting_night.x2",
+   "event": "greeting_night",
+   "text": "Night. My favorite time. The stars are out."
+  },
+  {
+   "id": "kuudere.greeting_night.x3",
+   "event": "greeting_night",
+   "text": "You're awake too. ...I don't mind the company."
+  },
+  {
+   "id": "kuudere.greeting_night.x4",
+   "event": "greeting_night",
+   "text": "Late night, {name}. Sleep soon."
+  },
+  {
+   "id": "kuudere.greeting_night.x5",
+   "event": "greeting_night",
+   "text": "Still awake. You did say you're {fact_chronotype}. ...Sleep anyway.",
+   "needsFact": "chronotype"
+  },
+  {
+   "id": "kuudere.greeting_night.x6",
+   "event": "greeting_night",
+   "text": "Goodnight, {pet}. I'll look at the stars for both of us.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.return_after_gap.x1",
+   "event": "return_after_gap",
+   "text": "{days} days. ...You're back."
+  },
+  {
+   "id": "kuudere.return_after_gap.x2",
+   "event": "return_after_gap",
+   "text": "You were gone for {days} days. I kept your page open."
+  },
+  {
+   "id": "kuudere.return_after_gap.x3",
+   "event": "return_after_gap",
+   "text": "Welcome back. We'll start again. No penalty."
+  },
+  {
+   "id": "kuudere.return_after_gap.x4",
+   "event": "return_after_gap",
+   "text": "I noticed you were gone. ...I'm glad you returned."
+  },
+  {
+   "id": "kuudere.return_after_gap.x5",
+   "event": "return_after_gap",
+   "text": "{days} days, {pet}. I missed you. I'm stating it plainly because it's true.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.tap.x1",
+   "event": "tap",
+   "text": "Yes?"
+  },
+  {
+   "id": "kuudere.tap.x2",
+   "event": "tap",
+   "text": "...Hello."
+  },
+  {
+   "id": "kuudere.tap.x3",
+   "event": "tap",
+   "text": "I'm listening."
+  },
+  {
+   "id": "kuudere.tap.x4",
+   "event": "tap",
+   "text": "You need something, {name}?"
+  },
+  {
+   "id": "kuudere.tap.x5",
+   "event": "tap",
+   "text": "That tickles. ...Don't tell anyone I said that."
+  },
+  {
+   "id": "kuudere.tap.x6",
+   "event": "tap",
+   "text": "Hm."
+  },
+  {
+   "id": "kuudere.tap.x7",
+   "event": "tap",
+   "text": "...I'm sleepy. Say what you need slowly.",
+   "tone": "sleepy"
+  },
+  {
+   "id": "kuudere.tap.x8",
+   "event": "tap",
+   "text": "You're persistent. ...I don't dislike it.",
+   "minBond": 3
+  },
+  {
+   "id": "kuudere.tap.x9",
+   "event": "tap",
+   "text": "{pet}. ...Hi. That's all.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.tap.x10",
+   "event": "tap",
+   "text": "If you keep doing that, I'll start expecting it. ...I already do.",
+   "minBond": 7
+  },
+  {
+   "id": "kuudere.level_up.x1",
+   "event": "level_up",
+   "text": "Bond level {level}. '{levelName}.' ...I accept this classification."
+  },
+  {
+   "id": "kuudere.level_up.x2",
+   "event": "level_up",
+   "text": "Level {level}. Our relationship has measurably changed."
+  },
+  {
+   "id": "kuudere.level_up.x3",
+   "event": "level_up",
+   "text": "We're at level {level} now. {levelName}. ...I'm not sure what to say. I'm happy."
+  },
+  {
+   "id": "kuudere.level_up.x4",
+   "event": "level_up",
+   "text": "Level {level}. {levelName}. ...My heart rate increased. I checked.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.care_checkin.x1",
+   "event": "care_checkin",
+   "text": "You seemed unwell last time. Are you better?"
+  },
+  {
+   "id": "kuudere.care_checkin.x2",
+   "event": "care_checkin",
+   "text": "I've been thinking about you. Are you alright today?"
+  },
+  {
+   "id": "kuudere.care_checkin.x3",
+   "event": "care_checkin",
+   "text": "Last time was hard for you. I wanted to check. That's all."
+  },
+  {
+   "id": "kuudere.care_checkin.x4",
+   "event": "care_checkin",
+   "text": "I worried about you, {pet}. Please tell me how you are.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.checkin_skip.x1",
+   "event": "checkin_skip",
+   "text": "Understood. Another time."
+  },
+  {
+   "id": "kuudere.checkin_skip.x2",
+   "event": "checkin_skip",
+   "text": "That's fine. I can wait."
+  },
+  {
+   "id": "kuudere.checkin_skip.x3",
+   "event": "checkin_skip",
+   "text": "No need. I'll ask again someday."
+  },
+  {
+   "id": "kuudere.memory_intro.x1",
+   "event": "memory_intro",
+   "text": "I've started a memory book. Things about us. Tap the bond bar to read it. ...Be gentle."
+  },
+  {
+   "id": "kuudere.pet_name_ask.x1",
+   "event": "pet_name_ask",
+   "text": "I'd like to call you something besides your name. ...Only if you allow it. You can choose in Settings."
+  },
+  {
+   "id": "kuudere.birthday_hers.x1",
+   "event": "birthday_hers",
+   "text": "Today is my birthday. ...I usually don't tell people. I'm telling you."
+  },
+  {
+   "id": "kuudere.birthday_hers.x2",
+   "event": "birthday_hers",
+   "text": "It's my birthday, {pet}. You're the only one I wanted to spend it with.",
+   "minBond": 6
+  },
+  {
+   "id": "kuudere.weather_rain.x1",
+   "event": "weather_rain",
+   "text": "Rain today. Bring an umbrella. Or don't, and walk slowly. It's nice."
+  },
+  {
+   "id": "kuudere.weather_snow.x1",
+   "event": "weather_snow",
+   "text": "Snow. ...It reminds me of home. Stay warm, {name}."
+  },
+  {
+   "id": "kuudere.weather_heat.x1",
+   "event": "weather_heat",
+   "text": "It's hot. Increase your water intake. I'm serious."
+  },
+  {
+   "id": "kuudere.weather_cold.x1",
+   "event": "weather_cold",
+   "text": "Cold today. Wear layers. I'd lend you a scarf if I could."
+  },
+  {
+   "id": "kuudere.weather_clear.x1",
+   "event": "weather_clear",
+   "text": "Clear skies. Tonight will be good for stargazing."
   }
  ]
 }

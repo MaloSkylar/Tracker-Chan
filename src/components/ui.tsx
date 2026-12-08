@@ -31,15 +31,19 @@ export function SlantButton({ label, onPress, variant = 'accent', style, accessi
   );
 }
 
-export function SpeechBubble({ text, style }: { text: string; style?: StyleProp<ViewStyle> }) {
+export function SpeechBubble({ text, style, more, onPress, moreLabel }: {
+  text: string; style?: StyleProp<ViewStyle>; more?: boolean; onPress?: () => void; moreLabel?: string;
+}) {
   const t = useTheme();
   return (
-    <View style={[styles.bubbleWrap, style]}>
+    <Pressable disabled={!onPress} onPress={onPress} accessibilityRole={more ? 'button' : undefined}
+      accessibilityHint={more ? moreLabel : undefined} style={[styles.bubbleWrap, style]}>
       <View style={[styles.bubbleShadow, { backgroundColor: t.colors.accent }]} />
       <View style={[styles.bubble, { backgroundColor: t.colors.bubble, borderColor: t.colors.onBubble }]}>
         <Text style={{ fontFamily: fonts.bold, color: t.colors.onBubble, fontSize: 15, lineHeight: 21 }}>{text}</Text>
+        {more ? <Text style={{ fontFamily: fonts.heavy, color: t.colors.accent, fontSize: 13, alignSelf: 'flex-end', marginTop: 2 }}>▼</Text> : null}
       </View>
-    </View>
+    </Pressable>
   );
 }
 

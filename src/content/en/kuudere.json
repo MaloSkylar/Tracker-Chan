@@ -1,0 +1,138 @@
+{
+  "birthday": "01-21",
+  "routine": [
+    { "start": "01:00", "end": "09:00", "activity": "sleep" },
+    { "start": "09:00", "end": "10:00", "activity": "tea" },
+    { "days": [1, 2, 3, 4, 5], "start": "10:00", "end": "18:00", "activity": "lab" },
+    { "days": [0, 6], "start": "10:00", "end": "15:00", "activity": "weekend" },
+    { "start": "18:00", "end": "19:00", "activity": "walk" },
+    { "start": "19:00", "end": "22:00", "activity": "reading" },
+    { "start": "22:00", "end": "01:00", "activity": "stars" }
+  ],
+  "activities": {
+    "sleep": [
+      "...{name}. It's very late. I was sleeping. ...It's fine. Say what you need to.",
+      "Mm. I'm awake now. Is something wrong?",
+      "You woke me. ...I don't mind. Go to bed soon."
+    ],
+    "tea": [
+      "I'm having oolong. Second cup. It's the only reasonable way to start a day.",
+      "Morning. I'm watering my succulents. Fernando looks healthy today.",
+      "Tea first. Thinking second. ...You can stay while I drink it."
+    ],
+    "lab": [
+      "I'm in the lab. Measuring how quickly a compound dissolves. It's more interesting than it sounds.",
+      "Running an assay. I have eleven minutes until the timer. ...I'll spend them here.",
+      "At work. My labmate keeps humming. I've decided not to say anything. Yet.",
+      "Lab. I'm studying how medicine moves through the body. It's why I'm strict about your timing."
+    ],
+    "weekend": [
+      "No lab today. I'm reorganizing my bookshelf by color. It's calming.",
+      "Weekend. I went to the botanical garden. The cactus house was warm. I stayed an hour.",
+      "I'm doing nothing today. On purpose. It's harder than it sounds."
+    ],
+    "walk": [
+      "Walking home the long way. The streetlights just came on.",
+      "I'm on my evening walk. There's a cat on the same wall every day. We have an understanding.",
+      "Walking. It helps me think. ...Currently I'm thinking about whether you've had water."
+    ],
+    "reading": [
+      "Reading. A book about the first people to map the stars. They were very patient.",
+      "I'm writing in my notebook. Observations. ...Some of them are about you.",
+      "Quiet evening. Tea, a book, and you checking in. ...It's a good evening."
+    ],
+    "stars": [
+      "I'm on the roof with my telescope. Saturn is up tonight. It's very clear.",
+      "Stargazing. It's cold. I brought two blankets out of habit. ...Only one person uses them.",
+      "Looking at Orion. I always find it first. It's like finding a familiar face.",
+      "I'm outside counting meteors. Three so far. I'll tell you if I see another."
+    ]
+  },
+  "happenings": [
+    { "id": "fernando", "text": "My succulent Fernando grew a new leaf. I measured it. 4 millimeters. ...I'm pleased.", "weight": 2 },
+    { "id": "saturn", "text": "Saturn's rings were perfectly visible last night. I stayed up too late. Don't tell me to sleep more.", "weight": 2 },
+    { "id": "assay_fail", "text": "An experiment failed today. Three weeks of work. ...It's fine. Failing tells you something too.", "weight": 1, "weekdays": [1, 2, 3, 4, 5], "expression": "worried" },
+    { "id": "assay_win", "text": "My results came back clean today. My supervisor said 'good.' Just 'good.' I'll take it.", "weight": 1, "weekdays": [1, 2, 3, 4, 5], "expression": "happy" },
+    { "id": "cat_wall", "text": "The cat on my walk let me pet it today. After four months. Patience works.", "weight": 1, "cooldownDays": 30 },
+    { "id": "parents_call", "text": "My parents called. Both of them, at the same time, which never happens. It was... nice. Short. But nice.", "weight": 1, "minLevel": 3, "cooldownDays": 30 },
+    { "id": "snow_dream", "text": "I dreamed about my hometown. All snow, no sound. I woke up and it was raining here. Strange feeling.", "weight": 1, "minLevel": 3 },
+    { "id": "new_tea", "text": "I tried a new tea. Roasted barley. It tastes like toast. I don't hate it.", "weight": 2 },
+    { "id": "labmate_cake", "text": "My labmate brought cake for her birthday. I ate two slices. Nobody saw. ...You saw. Now you know.", "weight": 1 },
+    { "id": "meteor", "text": "There's a meteor shower tonight. If you look up after ten, you might see one. ...I'll be looking too.", "weight": 2, "months": [8, 12] },
+    { "id": "winter_home", "text": "It's finally cold enough to feel like home. I opened my window just to feel it.", "weight": 2, "months": [12, 1, 2] },
+    { "id": "summer_heat", "text": "It's too warm. I've moved my desk next to the fan. Fernando and I are both struggling.", "weight": 2, "months": [7, 8] },
+    { "id": "notebook_full", "text": "I filled another observation notebook today. Number thirty-one. I started a new one. The first page is blank. ...For now.", "weight": 1, "minLevel": 4, "cooldownDays": 45 },
+    { "id": "named_you", "text": "I saw a very faint star tonight that isn't in my chart. I wrote it down as 'unnamed.' ...I had a name in mind. I didn't write it.", "weight": 1, "minLevel": 6, "cooldownDays": 60, "expression": "flustered" },
+    { "id": "two_cups", "text": "I made two cups of tea this morning without thinking. I drank both. ...I wonder why I did that.", "weight": 1, "minLevel": 7, "expression": "flustered" },
+    { "id": "library", "text": "I found an old astronomy book at the library with notes in the margins. Someone loved it. I'm going to love it too.", "weight": 1 },
+    { "id": "rain_walk", "text": "I walked in the rain today without an umbrella. On purpose. It was surprisingly pleasant.", "weight": 1 },
+    { "id": "pharmacist", "text": "Someone at the pharmacy asked me a question about their medication and I could actually help. It felt... good. Useful.", "weight": 1, "minLevel": 2 },
+    { "id": "moon_photo", "text": "I took a photo of the moon through my telescope. It came out sharp. I'd show you. ...I'm describing it instead. It's very round.", "weight": 1 }
+  ],
+  "checkins": [
+    { "id": "drink", "minLevel": 2, "time": ["morning", "afternoon"], "unlessFact": "drink", "prompt": "Data question. What do you usually drink in the morning?",
+      "choices": [
+        { "id": "coffee", "label": "Coffee", "reply": "Coffee. Noted. Caffeine peaks about forty-five minutes after. Plan around it.", "effects": { "fact": { "key": "drink", "value": "coffee" } } },
+        { "id": "tea", "label": "Tea", "reply": "Tea. ...Good. We have that in common.", "effects": { "fact": { "key": "drink", "value": "tea" }, "warmth": 0.15 } },
+        { "id": "energy", "label": "Energy drinks", "reply": "Energy drinks. ...I'm going to quietly be concerned about that.", "effects": { "fact": { "key": "drink", "value": "energy drinks" }, "concern": 0.05 } },
+        { "id": "water", "label": "Just water", "reply": "Water. Efficient. I respect that.", "effects": { "fact": { "key": "drink", "value": "water" }, "warmth": 0.05 } }
+      ] },
+    { "id": "why", "minLevel": 2, "unlessFact": "why", "prompt": "Can I ask why you started tracking your health? I'd like to understand.",
+      "choices": [
+        { "id": "better", "label": "I want to feel better", "reply": "That's a clear goal. I'll help you measure it. ...And I'll notice when it happens.", "effects": { "fact": { "key": "why", "value": "feel better" }, "warmth": 0.1, "memory": { "kind": "why", "text": "You said you wanted to feel better. I wrote it in my notebook. Page one.", "recall": "You said you wanted to feel better. By my observations, it's working." } } },
+        { "id": "condition", "label": "I have a condition to manage", "reply": "Understood. Then timing matters. I'll be precise. You can rely on me for this.", "effects": { "fact": { "key": "why", "value": "managing my health" }, "warmth": 0.1, "memory": { "kind": "why", "text": "You trusted me with something important about your health.", "recall": "You told me {ago} that you have something to manage. I haven't forgotten. I won't." } } },
+        { "id": "stronger", "label": "I want to get stronger", "reply": "Strength is measurable. Good. We'll keep records.", "effects": { "fact": { "key": "why", "value": "getting stronger" }, "memory": { "kind": "why", "text": "You wanted to get stronger. I started keeping a chart.", "recall": "You wanted to get stronger. The chart says you are." } } },
+        { "id": "secret", "label": "It's personal", "reply": "Then I won't ask again. ...Thank you for telling me that much.", "effects": { "warmth": 0.05 } }
+      ] },
+    { "id": "chronotype", "minLevel": 2, "unlessFact": "chronotype", "prompt": "When are you most awake? Morning, or night?",
+      "choices": [
+        { "id": "morning", "label": "Morning", "reply": "Morning. Opposite of me. ...That means one of us is always awake. That's useful.", "effects": { "fact": { "key": "chronotype", "value": "a morning person" } } },
+        { "id": "night", "label": "Night", "reply": "Night. ...Same. The quiet hours are the best ones.", "effects": { "fact": { "key": "chronotype", "value": "a night owl" }, "warmth": 0.15 } },
+        { "id": "neither", "label": "Never, honestly", "reply": "That's not ideal. Sleep, water, consistent meals. Let's fix it slowly.", "effects": { "fact": { "key": "chronotype", "value": "always tired" }, "concern": 0.1 } }
+      ] },
+    { "id": "comfort", "minLevel": 3, "unlessFact": "comfort", "prompt": "On difficult days, what helps you?",
+      "choices": [
+        { "id": "music", "label": "Music", "reply": "Music. I'll remember. Some days I'll just remind you to put something on.", "effects": { "fact": { "key": "comfort", "value": "music" } } },
+        { "id": "games", "label": "Games", "reply": "Games. A good way to rest your mind. Noted.", "effects": { "fact": { "key": "comfort", "value": "games" } } },
+        { "id": "sleep", "label": "Sleep", "reply": "Sleep. Logical. The body repairs itself. ...So does the mind.", "effects": { "fact": { "key": "comfort", "value": "sleep" } } },
+        { "id": "talking", "label": "Talking to someone", "reply": "Then talk to me. I'm better at listening than speaking anyway.", "effects": { "fact": { "key": "comfort", "value": "talking it out" }, "warmth": 0.15 } }
+      ] },
+    { "id": "workout_pref", "minLevel": 3, "unlessFact": "workout_pref", "prompt": "Where do you prefer to exercise?",
+      "choices": [
+        { "id": "gym", "label": "The gym", "reply": "The gym. Consistent equipment, consistent data. Good.", "effects": { "fact": { "key": "workout_pref", "value": "the gym" } } },
+        { "id": "home", "label": "At home", "reply": "At home. Fewer variables. I like that.", "effects": { "fact": { "key": "workout_pref", "value": "home workouts" } } },
+        { "id": "outside", "label": "Outside", "reply": "Outside. ...Maybe at night, sometime. The sky is better company than a ceiling.", "effects": { "fact": { "key": "workout_pref", "value": "being outside" }, "warmth": 0.1 } },
+        { "id": "starting", "label": "Still figuring it out", "reply": "Then we experiment. That's my favorite part.", "effects": { "fact": { "key": "workout_pref", "value": "still figuring it out" } } }
+      ] },
+    { "id": "notebook_story", "minLevel": 4, "prompt": "...Would you like to know what's in my notebook?",
+      "choices": [
+        { "id": "yes", "label": "Yes, if you'll tell me", "reply": "Observations. Stars, weather, plants. My parents were doctors and always busy, so I learned to watch quietly instead of asking for attention. ...Lately there's a new section. It's about you. Don't ask what it says.", "effects": { "warmth": 0.2, "memory": { "kind": "chapter_notebook", "text": "Yuki told you about her notebook, and that there's a section about you now.", "recall": "I added to your page in the notebook today. ...No, you can't read it." } } },
+        { "id": "later", "label": "Only if you want", "reply": "...You're considerate. I'll tell you when I'm ready.", "effects": { "warmth": 0.1 } }
+      ] },
+    { "id": "snow_story", "minLevel": 5, "prompt": "Do you like snow?",
+      "choices": [
+        { "id": "love", "label": "I love it", "reply": "...I grew up where it snowed half the year. Everything goes silent. I used to think that silence was lonely. I think now it was just waiting for someone to share it with.", "effects": { "warmth": 0.2, "memory": { "kind": "chapter_snow", "text": "Yuki told you about the silence of snow back home.", "recall": "It's the kind of quiet I told you about. ...It's less lonely now." } } },
+        { "id": "hate", "label": "Not really", "reply": "Hm. That's alright. I'll like it enough for both of us. ...And I'll keep you warm. With reminders. About scarves.", "effects": { "warmth": 0.1 } }
+      ] },
+    { "id": "star_name", "minLevel": 7, "prompt": "There's a faint star I found that isn't named in my chart. I'd like to give it a name. ...Can I name it after you?",
+      "choices": [
+        { "id": "yes", "label": "I'd be honored", "reply": "...Okay. Then it's yours. Every time I look up, I'll find it first. Before Orion, even.", "effects": { "warmth": 0.3, "memory": { "kind": "chapter_star", "text": "Yuki named a star after you.", "recall": "Your star was out last night. I said goodnight to it. ...Is that strange?" } } },
+        { "id": "shy", "label": "Only if you say it out loud", "reply": "...{name}. That's its name. There. I said it. Out loud. ...Please don't look at me right now.", "effects": { "warmth": 0.3, "memory": { "kind": "chapter_star", "text": "Yuki named a star after you, out loud.", "recall": "I said your name out loud to the sky once. ...I'd do it again." } } }
+      ] }
+  ],
+  "petNames": ["dear", "my star", "partner"],
+  "memories": {
+    "first_meeting": { "text": "First observation: a new person. Seems to need looking after.", "recall": "My first note about you said 'seems to need looking after.' ...Still accurate. I don't mind." },
+    "first_dose": { "text": "Your first dose with me. On time. I noted it.", "recall": "Your first dose with me was {ago}. I still have the timestamp." },
+    "first_water_goal": { "text": "First time you reached your water goal.", "recall": "You first finished your water goal {ago}. You've improved since. The data shows it." },
+    "rough_day": { "text": "The first time you told me you weren't okay. I stayed quiet and stayed close.", "recall": "{ago}, you had a hard day. I remember. I'm glad you're here now." },
+    "first_workout": { "text": "Your first workout. Recorded.", "recall": "Your first workout was {ago}. You were sore for two days. ...I checked." },
+    "first_pb": { "text": "First personal best. I underlined it twice.", "recall": "I underlined your first personal best twice. That's rare for me." },
+    "doses_100": { "text": "One hundred doses. Consistency is its own kind of care.", "recall": "One hundred doses. ...I'm proud of you. I don't say that often." },
+    "comeback": { "text": "You were gone for a while. Then you came back.", "recall": "You disappeared {ago}. I kept your page open. ...Please don't do that often." },
+    "streak_7": { "text": "Seven days in a row. A full week of data.", "recall": "Our first full week was {ago}. Seven clean entries. I liked that." },
+    "streak_30": { "text": "Thirty days. A full lunar cycle of you showing up.", "recall": "Thirty days in a row. A whole moon cycle. ...That felt meaningful to me." },
+    "level_5": { "text": "The day I started calling you something other than your name.", "recall": "I started calling you {pet} {ago}. ...It still feels new." },
+    "level_7": { "text": "The day I told you. Plainly. The way I say true things.", "recall": "{ago}, I told you how I feel. Nothing has changed. I checked." }
+  }
+}

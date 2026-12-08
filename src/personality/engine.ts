@@ -17,14 +17,10 @@ function matches(line: BankLine, ctx: LineContext, tod: TimeOfDay): boolean {
   if (line.minStreak !== undefined && streak < line.minStreak) return false;
   if (line.maxStreak !== undefined && streak > line.maxStreak) return false;
   if (line.behavior && line.behavior !== ctx.behavior) return false;
-  if (line.minBond !== undefined && (ctx.bond ?? 0) < line.minBond) return false;
+  if (line.minBond !== undefined && (ctx.bond ?? 1) < line.minBond) return false;
+  if (line.maxBond !== undefined && (ctx.bond ?? 1) > line.maxBond) return false;
+  if (line.needsFact && !ctx.facts?.includes(line.needsFact)) return false;
   return true;
-}
-
-/** How specific a line is; more specific lines win over generic ones. */
-function specificity(line: BankLine): number {
-  return [line.intensity, line.time, line.minStreak, line.maxStreak, line.behavior, line.minBond]
-    .filter((v) => v !== undefined).length;
 }
 
 export function fillVars(text: string, vars: Record<string, string | number> = {}): string {
@@ -47,17 +43,29 @@ export function pickLine(
   if (pool.length === 0) pool = bank.lines.filter((l) => matches({ ...l, time: undefined }, ctx, tod));
   if (pool.length === 0) return undefined;
 
-  const best = Math.max(...pool.map(specificity));
-  // Prefer the most specific tier, but keep generic lines in the mix when the tier is tiny.
-  const tier = pool.filter((l) => specificity(l) === best);
-  const candidates = tier.length >= 2 ? tier : pool;
+  // Prefer situational lines (time, streak, behaviour), but keep generic lines in the mix when that tier is tiny.
+  // Intensity, bond and fact filters don't form tiers: those lines mix in with extra weight instead,
+  // so a high bond adds romance lines without drowning out everything else.
+  const spec = (l: BankLine) => [l.time, l.minStreak, l.maxStreak, l.behavior].filter((v) => v !== undefined).length;
+  const best = Math.max(...pool.map(spec));
+  const tier = pool.filter((l) => spec(l) === best);
+  const candidates = tier.length >= 3 ? tier : pool;
 
   const ids = new Set(candidates.map((l) => l.id));
   const keep = Math.max(1, Math.floor(candidates.length * 0.75));
   const recentSet = new Set(recent.filter((id) => ids.has(id)).slice(-keep));
   const fresh = candidates.filter((l) => !recentSet.has(l.id));
   const from = fresh.length > 0 ? fresh : candidates;
-  return from[Math.floor(random() * from.length)];
+  // Tone weighting: lines that match her current mood are three times as likely.
+  const weight = (l: BankLine) =>
+    (!l.tone ? 1 : l.tone === ctx.tone ? 3 : 0.35) * (l.minBond !== undefined || l.needsFact ? 2 : 1);
+  const total = from.reduce((s, l) => s + weight(l), 0);
+  let r = random() * total;
+  for (const l of from) {
+    r -= weight(l);
+    if (r <= 0) return l;
+  }
+  return from.at(-1);
 }
 
 export function renderLine(bank: Bank, ctx: LineContext, recent: string[] = []) {

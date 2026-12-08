@@ -9,7 +9,14 @@ export type PersonalityEvent =
   | 'all_doses_done' | 'water_logged' | 'water_half' | 'water_almost' | 'water_goal' | 'water_over'
   | 'mood_low' | 'mood_neutral' | 'mood_high'
   | 'workout_start' | 'set_done' | 'personal_best' | 'workout_done' | 'workout_skipped'
-  | 'streak_milestone' | 'greeting_morning' | 'greeting_night' | 'return_after_gap' | 'tap';
+  | 'streak_milestone' | 'greeting_morning' | 'greeting_afternoon' | 'greeting_evening' | 'greeting_night'
+  | 'return_after_gap' | 'tap'
+  // Heartbeat engine events
+  | 'level_up' | 'care_checkin' | 'checkin_skip' | 'memory_intro' | 'pet_name_ask' | 'birthday_hers'
+  | 'weather_rain' | 'weather_snow' | 'weather_heat' | 'weather_cold' | 'weather_clear';
+
+/** A line can lean toward a mood. The engine favours lines whose tone matches how she feels right now. */
+export type Tone = 'warm' | 'cool' | 'sleepy' | 'hyper';
 
 /** One line in a personality bank. Every field except id, event and text is an optional filter. */
 export interface BankLine {
@@ -21,7 +28,10 @@ export interface BankLine {
   minStreak?: number;
   maxStreak?: number;
   behavior?: Behavior;
-  minBond?: number;
+  minBond?: number; // relationship level (1..10)
+  maxBond?: number;
+  needsFact?: string; // only when she knows this about you; use {fact_<key>} in the text
+  tone?: Tone;
 }
 
 export interface Bank {
@@ -37,5 +47,7 @@ export interface LineContext {
   streak?: number;
   behavior?: Behavior;
   bond?: number;
+  facts?: string[]; // keys she knows
+  tone?: Tone | null;
   vars?: Record<string, string | number>;
 }

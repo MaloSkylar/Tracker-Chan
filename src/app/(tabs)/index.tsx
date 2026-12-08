@@ -1,16 +1,18 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Character, type Expression } from '@/characters/Character';
+import { Character } from '@/characters/Character';
 import { Card, Icon, icons, SlantButton, SpeechBubble, Txt } from '@/components/ui';
 import { useRepo, type TodayDose } from '@/db/repo';
 import { useLayout } from '@/components/useLayout';
-import { useLine } from '@/personality/useLine';
-import type { PersonalityEvent } from '@/personality/types';
+import { UNLOCK } from '@/engine/bond';
+import { useEngine } from '@/engine/EngineProvider';
 import { useSettings } from '@/state/settings';
+
+const MOOD_FACES = ['😣', '🙁', '😐', '🙂', '😄'];
 
 function formatTime(hhmm: string) {
   const [h, m] = hhmm.split(':').map(Number);
@@ -29,50 +31,48 @@ export default function HomeScreen() {
 
   const [doses, setDoses] = useState<TodayDose[]>([]);
   const [waterMl, setWaterMl] = useState(0);
-  const [event, setEvent] = useState<{ type: PersonalityEvent; vars?: Record<string, string | number>; expression: Expression; n: number }>(
-    { type: new Date().getHours() >= 22 ? 'greeting_night' : 'greeting_morning', expression: 'neutral', n: 0 },
-  );
+  const [mood, setMood] = useState<number | null>(null);
+  const [moodOpen, setMoodOpen] = useState(false);
+  const engine = useEngine();
+  const beat = engine?.beat;
 
   const refresh = useCallback(async () => {
     setDoses(await repo.todaysDoses());
     setWaterMl(await repo.waterTodayMl());
+    setMood(await repo.moodToday());
   }, [repo]);
 
   useFocusEffect(useCallback(() => { void refresh(); }, [refresh]));
 
-  const say = (type: PersonalityEvent, expression: Expression, vars?: Record<string, string | number>) =>
-    setEvent((e) => ({ type, vars, expression, n: e.n + 1 }));
-
-  const line = useLine({ event: event.type, vars: event.vars, streak: 12 }, event.n);
+  const streak = engine?.state.streak.days ?? 0;
+  const progress = engine?.progress;
+  const bondPct = progress ? (progress.max ? 100 : Math.round((progress.into / progress.span) * 100)) : 0;
 
   const glasses = Math.floor(waterMl / settings.glassMl);
   const goalGlasses = Math.round(settings.waterGoalMl / settings.glassMl);
-  const done = doses.filter((d) => d.takenAt).length + (waterMl >= settings.waterGoalMl ? 1 : 0);
+  const done = doses.filter((d) => d.takenAt).length + (waterMl >= settings.waterGoalMl ? 1 : 0) + (mood ? 1 : 0);
   const total = doses.length + 3; // doses + water + mood + workout
   const name = settings.characterNames[settings.personality];
 
   async function take(d: TodayDose) {
-    await repo.logDoseTaken(d.medication.id, d.scheduledFor);
+    const late = await repo.logDoseTaken(d.medication.id, d.scheduledFor);
     await refresh();
     const remaining = doses.filter((x) => !x.takenAt && x !== d).length;
-    say(remaining === 0 ? 'all_doses_done' : 'dose_taken', 'happy');
+    engine?.dispatch({ type: 'dose_taken', med: d.medication.name, late, remaining });
+  }
+
+  async function logMood(score: 1 | 2 | 3 | 4 | 5) {
+    await repo.logMood(score);
+    setMood(score);
+    setMoodOpen(false);
+    engine?.dispatch({ type: 'mood', score });
   }
 
   async function drink() {
     await repo.addWater(settings.glassMl);
     const after = waterMl + settings.glassMl;
     setWaterMl(after);
-    const goal = settings.waterGoalMl;
-    const glassesAfter = Math.floor(after / settings.glassMl);
-    const goalGlasses = Math.round(goal / settings.glassMl);
-    const vars = { glasses: glassesAfter, goal: goalGlasses, left: Math.max(0, goalGlasses - glassesAfter) };
-    const crossed = (mark: number) => waterMl < mark && after >= mark;
-    const event: PersonalityEvent = crossed(goal) ? 'water_goal'
-      : after > goal ? 'water_over'
-      : goalGlasses - glassesAfter === 1 ? 'water_almost'
-      : crossed(goal / 2) ? 'water_half'
-      : 'water_logged';
-    say(event, event === 'water_logged' ? 'neutral' : 'happy', vars);
+    engine?.dispatch({ type: 'water', before: waterMl, after, goal: settings.waterGoalMl, glassMl: settings.glassMl });
   }
 
   const top = isDesktop ? 0 : insets.top;
@@ -88,9 +88,9 @@ export default function HomeScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={name}
-          onPress={() => say('tap', 'flustered')}
+          onPress={() => engine?.dispatch({ type: 'tap' })}
           style={{ position: 'absolute', right: 6, top: top + 18 }}>
-          <Character personality={settings.personality} expression={event.expression} size={charSize} />
+          <Character personality={settings.personality} expression={beat?.expression ?? 'neutral'} size={charSize} />
         </Pressable>
 
         <View style={{ position: 'absolute', left: 20, top: top + 16, gap: 8 }}>
@@ -99,22 +99,45 @@ export default function HomeScreen() {
           </Txt>
           <View style={[styles.chip, { backgroundColor: c.background }]}>
             <Icon d={icons.flame} color={c.warning} size={16} strokeWidth={2.4} />
-            <Txt weight="heavy" style={{ color: c.warning }}>{t('home.streak', { count: 12 })}</Txt>
+            <Txt weight="heavy" style={{ color: c.warning }}>{t('home.streak', { count: streak })}</Txt>
           </View>
-          <View style={{ marginTop: 4, gap: 3 }}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('home.memories')}
+            disabled={(engine?.level ?? 1) < UNLOCK.memoryBook}
+            onPress={() => router.push('/memories')}
+            style={{ marginTop: 4, gap: 3 }}>
             <Txt weight="bold" muted style={{ fontSize: 12 }}>{t('home.bond')}</Txt>
-            <View style={{ width: 110, height: 8, backgroundColor: c.background }}>
-              <View style={{ width: '64%', height: 8, backgroundColor: c.accent }} />
+            <View style={{ width: 130, height: 8, backgroundColor: c.background }}>
+              <View style={{ width: `${bondPct}%`, height: 8, backgroundColor: c.accent }} />
             </View>
-            <Txt weight="bold" muted style={{ fontSize: 12 }}>{t('home.bondLevel', { level: 4 })}</Txt>
-          </View>
+            <Txt weight="bold" muted style={{ fontSize: 12 }}>
+              {engine ? t('home.bondLevelName', { level: engine.level, name: engine.levelName }) : ' '}
+            </Txt>
+            {(engine?.level ?? 1) >= UNLOCK.memoryBook ? (
+              <Txt weight="bold" style={{ fontSize: 12, color: c.accent }}>{t('home.memories')} ›</Txt>
+            ) : null}
+          </Pressable>
         </View>
 
         <View style={[styles.nameplate, { top: nameTop }]}>
           <Txt weight="heavy" style={{ color: '#12132A', fontSize: 22, letterSpacing: 2 }}>{name.toUpperCase()}</Txt>
         </View>
-        <SpeechBubble text={line} style={{ position: 'absolute', left: 16, right: 20, bottom: 0 }} />
+        <SpeechBubble
+          text={beat?.text ?? ''}
+          more={engine?.hasMore}
+          moreLabel={t('home.tapForMore')}
+          onPress={engine?.hasMore ? engine.advance : undefined}
+          style={{ position: 'absolute', left: 16, right: 20, bottom: 0 }}
+        />
       </View>
+      {beat?.choices && !engine?.hasMore ? (
+        <View style={styles.choices}>
+          {beat.choices.map((ch) => (
+            <SlantButton key={ch.id} label={ch.label} variant={ch.id === '_later' ? 'quiet' : 'accent'} onPress={() => engine?.answer(ch.id)} />
+          ))}
+        </View>
+      ) : null}
     </>
   );
 
@@ -156,13 +179,26 @@ export default function HomeScreen() {
           <SlantButton label={t('home.addWater')} onPress={() => void drink()} variant="quiet" />
         </Card>
 
-        <Card accentColor={c.warning} style={styles.row}>
-          <Icon d={icons.smile} color={c.warning} />
-          <View style={{ flex: 1 }}>
-            <Txt weight="heavy">{t('home.moodTitle')}</Txt>
-            <Txt muted style={{ fontSize: 12 }}>{t('home.moodSub')}</Txt>
+        <Card accentColor={c.warning} style={{ gap: 10, paddingVertical: 8 }}>
+          <View style={styles.row}>
+            <Icon d={icons.smile} color={c.warning} />
+            <View style={{ flex: 1 }}>
+              <Txt weight="heavy">{t('home.moodTitle')}</Txt>
+              <Txt muted style={{ fontSize: 12 }}>{mood ? `${t('home.moodLogged')} ${MOOD_FACES[mood - 1]}` : t('home.moodSub')}</Txt>
+            </View>
+            <SlantButton label={t('home.log')} variant="quiet" onPress={() => setMoodOpen((o) => !o)} />
           </View>
-          <SlantButton label={t('home.log')} variant="quiet" onPress={() => say('mood_high', 'happy')} />
+          {moodOpen ? (
+            <View style={styles.moodRow}>
+              {MOOD_FACES.map((face, i) => (
+                <Pressable key={face} accessibilityRole="button" accessibilityLabel={`${t('home.moodPick')} ${i + 1}/5`}
+                  onPress={() => void logMood((i + 1) as 1 | 2 | 3 | 4 | 5)}
+                  style={({ pressed }) => [styles.moodFace, { backgroundColor: pressed ? c.accent : c.cardAlt }]}>
+                  <Txt style={{ fontSize: 26 }}>{face}</Txt>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
         </Card>
       </View>
     </>
@@ -192,5 +228,8 @@ const styles = StyleSheet.create({
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, alignSelf: 'flex-start', transform: [{ skewX: '-10deg' }] },
   nameplate: { position: 'absolute', left: 20, backgroundColor: '#FFFFFF', paddingHorizontal: 14, paddingVertical: 4, transform: [{ skewX: '-12deg' }] },
   sectionHead: { paddingHorizontal: 20, paddingTop: 18, paddingBottom: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 20, paddingTop: 12, justifyContent: 'flex-end' },
+  moodRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 6 },
+  moodFace: { flex: 1, alignItems: 'center', paddingVertical: 6, borderRadius: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
 });

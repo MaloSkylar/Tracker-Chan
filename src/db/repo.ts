@@ -12,6 +12,8 @@ export interface Repo {
   addMedication(med: NewMedication, schedule: ScheduleConfig): Promise<string>;
   addWater(amountMl: number): Promise<void>;
   waterTodayMl(): Promise<number>;
+  logMood(score: number): Promise<void>;
+  moodToday(): Promise<number | null>;
 }
 
 export const RepoContext = createContext<Repo | null>(null);

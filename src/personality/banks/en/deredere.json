@@ -1,6 +1,6 @@
 {
  "personality": "deredere",
- "version": 1,
+ "version": 2,
  "lines": [
   {
    "id": "deredere.dose_due.0",
@@ -203,6 +203,804 @@
    "id": "deredere.water_over.1",
    "event": "water_over",
    "text": "Extra water?! You're amazing!"
+  },
+  {
+   "id": "deredere.dose_due.x1",
+   "event": "dose_due",
+   "text": "Hey hey! It's {med} time! I believe in you~"
+  },
+  {
+   "id": "deredere.dose_due.x2",
+   "event": "dose_due",
+   "text": "{med} o'clock! Let's take care of you!"
+  },
+  {
+   "id": "deredere.dose_due.x3",
+   "event": "dose_due",
+   "text": "Medicine time, {name}! You're doing so well with this~"
+  },
+  {
+   "id": "deredere.dose_due.x4",
+   "event": "dose_due",
+   "text": "Psst! {med}! I'll cheer the whole time!"
+  },
+  {
+   "id": "deredere.dose_due.x5",
+   "event": "dose_due",
+   "text": "{med} time, {pet}! Taking care of you is my favorite thing~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.dose_due.x6",
+   "event": "dose_due",
+   "text": "{med} time! Water's better than {fact_drink} for this one, hehe~",
+   "needsFact": "drink"
+  },
+  {
+   "id": "deredere.dose_taken.x1",
+   "event": "dose_taken",
+   "text": "Yaaay! Good job!"
+  },
+  {
+   "id": "deredere.dose_taken.x2",
+   "event": "dose_taken",
+   "text": "You're amazing! Your body says thank you~"
+  },
+  {
+   "id": "deredere.dose_taken.x3",
+   "event": "dose_taken",
+   "text": "Done! I'm doing a little happy dance!"
+  },
+  {
+   "id": "deredere.dose_taken.x4",
+   "event": "dose_taken",
+   "text": "Wonderful! Every dose counts so much!"
+  },
+  {
+   "id": "deredere.dose_taken.x5",
+   "event": "dose_taken",
+   "text": "Hehe, you're so good at this!"
+  },
+  {
+   "id": "deredere.dose_taken.x6",
+   "event": "dose_taken",
+   "text": "Good job, {pet}! I'm so proud of you I could burst!",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.dose_taken.x7",
+   "event": "dose_taken",
+   "text": "You took it! *virtual hug* ...Okay, a real one someday, hehe~",
+   "minBond": 7
+  },
+  {
+   "id": "deredere.dose_taken_late.x1",
+   "event": "dose_taken_late",
+   "text": "You did it! Late is still great!"
+  },
+  {
+   "id": "deredere.dose_taken_late.x2",
+   "event": "dose_taken_late",
+   "text": "There you go! It's never too late to take care of yourself~"
+  },
+  {
+   "id": "deredere.dose_taken_late.x3",
+   "event": "dose_taken_late",
+   "text": "Better late than never! I'm proud of you anyway!"
+  },
+  {
+   "id": "deredere.dose_taken_late.x4",
+   "event": "dose_taken_late",
+   "text": "Phew! You remembered, {pet}! Good job~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.dose_missed_1.x1",
+   "event": "dose_missed_1",
+   "text": "Hey~ your {med} is still waiting!"
+  },
+  {
+   "id": "deredere.dose_missed_1.x2",
+   "event": "dose_missed_1",
+   "text": "Don't forget your {med}, okay? I'm right here!"
+  },
+  {
+   "id": "deredere.dose_missed_1.x3",
+   "event": "dose_missed_1",
+   "text": "Reminder! {med}! I'll wait for you~"
+  },
+  {
+   "id": "deredere.dose_missed_1.x4",
+   "event": "dose_missed_1",
+   "text": "{pet}~ your {med}! Pretty please?",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.dose_missed_2.x1",
+   "event": "dose_missed_2",
+   "text": "{name}~ your {med}? I'm starting to worry a little..."
+  },
+  {
+   "id": "deredere.dose_missed_2.x2",
+   "event": "dose_missed_2",
+   "text": "Hey, is everything okay? Your {med} still isn't taken!"
+  },
+  {
+   "id": "deredere.dose_missed_2.x3",
+   "event": "dose_missed_2",
+   "text": "Your {med} misses you! Please take it soon~"
+  },
+  {
+   "id": "deredere.dose_missed_3.x1",
+   "event": "dose_missed_3",
+   "text": "{name}, please take your {med}. I really care about you."
+  },
+  {
+   "id": "deredere.dose_missed_3.x2",
+   "event": "dose_missed_3",
+   "text": "I'm really worried now... please take your {med}, okay?"
+  },
+  {
+   "id": "deredere.dose_missed_3.x3",
+   "event": "dose_missed_3",
+   "text": "{pet}, please. Your {med}. I need you healthy and happy.",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.all_doses_done.x1",
+   "event": "all_doses_done",
+   "text": "ALL DONE! You're a superstar!"
+  },
+  {
+   "id": "deredere.all_doses_done.x2",
+   "event": "all_doses_done",
+   "text": "Every single dose! I'm so, so proud!"
+  },
+  {
+   "id": "deredere.all_doses_done.x3",
+   "event": "all_doses_done",
+   "text": "All taken! Time to celebrate! ...With water, hehe~"
+  },
+  {
+   "id": "deredere.all_doses_done.x4",
+   "event": "all_doses_done",
+   "text": "Perfect day! You took care of yourself all day long!"
+  },
+  {
+   "id": "deredere.all_doses_done.x5",
+   "event": "all_doses_done",
+   "text": "All done, {pet}! You're the best! I'm sending you a hundred hearts~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.water_logged.x1",
+   "event": "water_logged",
+   "text": "Glass {glasses}! Glug glug~"
+  },
+  {
+   "id": "deredere.water_logged.x2",
+   "event": "water_logged",
+   "text": "Yay! {left} more and you're done!"
+  },
+  {
+   "id": "deredere.water_logged.x3",
+   "event": "water_logged",
+   "text": "Water power! You're glowing!"
+  },
+  {
+   "id": "deredere.water_logged.x4",
+   "event": "water_logged",
+   "text": "Another glass! Your cells are dancing!"
+  },
+  {
+   "id": "deredere.water_logged.x5",
+   "event": "water_logged",
+   "text": "Hydration station! Toot toot~"
+  },
+  {
+   "id": "deredere.water_logged.x6",
+   "event": "water_logged",
+   "text": "Glass {glasses}! I'm drinking one too! Cheers!"
+  },
+  {
+   "id": "deredere.water_logged.x7",
+   "event": "water_logged",
+   "text": "Glass {glasses}, {pet}! Look at you go~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.water_logged.x8",
+   "event": "water_logged",
+   "text": "Water instead of {fact_drink}? You're the best!",
+   "needsFact": "drink"
+  },
+  {
+   "id": "deredere.water_half.x1",
+   "event": "water_half",
+   "text": "Halfway! Woohoo!"
+  },
+  {
+   "id": "deredere.water_half.x2",
+   "event": "water_half",
+   "text": "Half done! You're doing SO well!"
+  },
+  {
+   "id": "deredere.water_half.x3",
+   "event": "water_half",
+   "text": "Fifty percent! High five!"
+  },
+  {
+   "id": "deredere.water_almost.x1",
+   "event": "water_almost",
+   "text": "Just one more! You can do it!"
+  },
+  {
+   "id": "deredere.water_almost.x2",
+   "event": "water_almost",
+   "text": "One glass left! I'm so excited!"
+  },
+  {
+   "id": "deredere.water_almost.x3",
+   "event": "water_almost",
+   "text": "Almost there! Last glass!"
+  },
+  {
+   "id": "deredere.water_goal.x1",
+   "event": "water_goal",
+   "text": "GOAL! You did it! You're amazing!"
+  },
+  {
+   "id": "deredere.water_goal.x2",
+   "event": "water_goal",
+   "text": "All your water! I'm throwing confetti!"
+  },
+  {
+   "id": "deredere.water_goal.x3",
+   "event": "water_goal",
+   "text": "Hydration hero! I knew you could!"
+  },
+  {
+   "id": "deredere.water_goal.x4",
+   "event": "water_goal",
+   "text": "Water goal done, {pet}! You're perfect! Hehe~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.water_over.x1",
+   "event": "water_over",
+   "text": "Bonus water! You overachiever~"
+  },
+  {
+   "id": "deredere.water_over.x2",
+   "event": "water_over",
+   "text": "Extra glass! Just don't overdo it, okay?"
+  },
+  {
+   "id": "deredere.water_over.x3",
+   "event": "water_over",
+   "text": "Past your goal! Wow!"
+  },
+  {
+   "id": "deredere.mood_low.x1",
+   "event": "mood_low",
+   "text": "Oh no... I'm here. Can I sit with you for a bit?"
+  },
+  {
+   "id": "deredere.mood_low.x2",
+   "event": "mood_low",
+   "text": "That sounds really hard. You don't have to be strong right now."
+  },
+  {
+   "id": "deredere.mood_low.x3",
+   "event": "mood_low",
+   "text": "Sending you the biggest, softest hug. You matter so much."
+  },
+  {
+   "id": "deredere.mood_low.x4",
+   "event": "mood_low",
+   "text": "It's okay to have bad days. I still think you're wonderful."
+  },
+  {
+   "id": "deredere.mood_low.x5",
+   "event": "mood_low",
+   "text": "Let's do one tiny nice thing for you. Water, a snack, or a nap? Your pick~"
+  },
+  {
+   "id": "deredere.mood_low.x6",
+   "event": "mood_low",
+   "text": "Maybe some {fact_comfort}? You told me it helps. I'll be right here~",
+   "needsFact": "comfort"
+  },
+  {
+   "id": "deredere.mood_low.x7",
+   "event": "mood_low",
+   "text": "Come here, {pet}. I've got you. Always.",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.mood_neutral.x1",
+   "event": "mood_neutral",
+   "text": "An okay day! That's totally fine~"
+  },
+  {
+   "id": "deredere.mood_neutral.x2",
+   "event": "mood_neutral",
+   "text": "Middle days are cozy days!"
+  },
+  {
+   "id": "deredere.mood_neutral.x3",
+   "event": "mood_neutral",
+   "text": "Okay is good! Let's maybe find one little bright spot?"
+  },
+  {
+   "id": "deredere.mood_neutral.x4",
+   "event": "mood_neutral",
+   "text": "Steady and calm. I like that!"
+  },
+  {
+   "id": "deredere.mood_high.x1",
+   "event": "mood_high",
+   "text": "YAY! You're happy! That makes ME happy!"
+  },
+  {
+   "id": "deredere.mood_high.x2",
+   "event": "mood_high",
+   "text": "A good day! Tell me everything!"
+  },
+  {
+   "id": "deredere.mood_high.x3",
+   "event": "mood_high",
+   "text": "Your smile is the best thing ever~"
+  },
+  {
+   "id": "deredere.mood_high.x4",
+   "event": "mood_high",
+   "text": "Happy days are the best days!"
+  },
+  {
+   "id": "deredere.mood_high.x5",
+   "event": "mood_high",
+   "text": "You're happy, {pet}! My heart is so full~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.workout_start.x1",
+   "event": "workout_start",
+   "text": "Workout time! Let's go let's go!"
+  },
+  {
+   "id": "deredere.workout_start.x2",
+   "event": "workout_start",
+   "text": "You've got this! I'm cheering!"
+  },
+  {
+   "id": "deredere.workout_start.x3",
+   "event": "workout_start",
+   "text": "Ready? I'm your number one fan!"
+  },
+  {
+   "id": "deredere.workout_start.x4",
+   "event": "workout_start",
+   "text": "Go, {pet}! I'm cheering the loudest~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.set_done.x1",
+   "event": "set_done",
+   "text": "Yay! Next one!"
+  },
+  {
+   "id": "deredere.set_done.x2",
+   "event": "set_done",
+   "text": "You're so strong!"
+  },
+  {
+   "id": "deredere.set_done.x3",
+   "event": "set_done",
+   "text": "Great set! Breathe~"
+  },
+  {
+   "id": "deredere.set_done.x4",
+   "event": "set_done",
+   "text": "Woohoo! Keep going!"
+  },
+  {
+   "id": "deredere.set_done.x5",
+   "event": "set_done",
+   "text": "That was amazing!"
+  },
+  {
+   "id": "deredere.personal_best.x1",
+   "event": "personal_best",
+   "text": "{weight} {unit}?! A NEW RECORD! AHHH!"
+  },
+  {
+   "id": "deredere.personal_best.x2",
+   "event": "personal_best",
+   "text": "Personal best! I'm so proud I'm tearing up!"
+  },
+  {
+   "id": "deredere.personal_best.x3",
+   "event": "personal_best",
+   "text": "{weight} {unit}! You're unstoppable!"
+  },
+  {
+   "id": "deredere.personal_best.x4",
+   "event": "personal_best",
+   "text": "NEW RECORD! Victory dance! Join me!"
+  },
+  {
+   "id": "deredere.personal_best.x5",
+   "event": "personal_best",
+   "text": "{weight} {unit}, {pet}! You're incredible!",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.workout_done.x1",
+   "event": "workout_done",
+   "text": "Workout done! You're incredible!"
+  },
+  {
+   "id": "deredere.workout_done.x2",
+   "event": "workout_done",
+   "text": "All finished! Stretch and drink water, okay?"
+  },
+  {
+   "id": "deredere.workout_done.x3",
+   "event": "workout_done",
+   "text": "You did it! I'm so proud!"
+  },
+  {
+   "id": "deredere.workout_done.x4",
+   "event": "workout_done",
+   "text": "Done! Time for a healthy snack~"
+  },
+  {
+   "id": "deredere.workout_done.x5",
+   "event": "workout_done",
+   "text": "Great job, {pet}! You looked so cool!",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.workout_done.x6",
+   "event": "workout_done",
+   "text": "Another workout! {fact_workout_pref} really suits you!",
+   "needsFact": "workout_pref"
+  },
+  {
+   "id": "deredere.workout_skipped.x1",
+   "event": "workout_skipped",
+   "text": "Rest days are important too! Take care~"
+  },
+  {
+   "id": "deredere.workout_skipped.x2",
+   "event": "workout_skipped",
+   "text": "That's okay! Tomorrow is a new day!"
+  },
+  {
+   "id": "deredere.workout_skipped.x3",
+   "event": "workout_skipped",
+   "text": "Resting is part of getting stronger!"
+  },
+  {
+   "id": "deredere.workout_skipped.x4",
+   "event": "workout_skipped",
+   "text": "No worries! Be gentle with yourself today~"
+  },
+  {
+   "id": "deredere.streak_milestone.x1",
+   "event": "streak_milestone",
+   "text": "{streak} DAYS! You're amazing!"
+  },
+  {
+   "id": "deredere.streak_milestone.x2",
+   "event": "streak_milestone",
+   "text": "{streak} days in a row! I'm so proud!"
+  },
+  {
+   "id": "deredere.streak_milestone.x3",
+   "event": "streak_milestone",
+   "text": "{streak} days! I'm adding a gold star to my calendar!"
+  },
+  {
+   "id": "deredere.streak_milestone.x4",
+   "event": "streak_milestone",
+   "text": "{streak} days together, {pet}! My favorite days ever~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.greeting_morning.x1",
+   "event": "greeting_morning",
+   "text": "Good morning! The bread just came out of the oven~"
+  },
+  {
+   "id": "deredere.greeting_morning.x2",
+   "event": "greeting_morning",
+   "text": "Morning, {name}! Did you sleep well?"
+  },
+  {
+   "id": "deredere.greeting_morning.x3",
+   "event": "greeting_morning",
+   "text": "Rise and shine! Today's going to be great!"
+  },
+  {
+   "id": "deredere.greeting_morning.x4",
+   "event": "greeting_morning",
+   "text": "Good morning! I've been up since five. I saved you some energy!"
+  },
+  {
+   "id": "deredere.greeting_morning.x5",
+   "event": "greeting_morning",
+   "text": "Good morning, {pet}! You're the first thing I wanted to see today~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.greeting_morning.x6",
+   "event": "greeting_morning",
+   "text": "Morning! Got your {fact_drink}? Water too, okay?",
+   "needsFact": "drink"
+  },
+  {
+   "id": "deredere.greeting_morning.x7",
+   "event": "greeting_morning",
+   "text": "Morning! You told me you're {fact_chronotype}, so I'll say it gently: good morning~",
+   "needsFact": "chronotype"
+  },
+  {
+   "id": "deredere.greeting_afternoon.x1",
+   "event": "greeting_afternoon",
+   "text": "Good afternoon! Did you have lunch?"
+  },
+  {
+   "id": "deredere.greeting_afternoon.x2",
+   "event": "greeting_afternoon",
+   "text": "Hi hi! How's your day going?"
+  },
+  {
+   "id": "deredere.greeting_afternoon.x3",
+   "event": "greeting_afternoon",
+   "text": "Afternoon! I'm in class, but I snuck a peek at my phone~"
+  },
+  {
+   "id": "deredere.greeting_afternoon.x4",
+   "event": "greeting_afternoon",
+   "text": "Hello! I'm so happy you checked in!"
+  },
+  {
+   "id": "deredere.greeting_afternoon.x5",
+   "event": "greeting_afternoon",
+   "text": "Afternoon, {pet}! I missed you all morning~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.greeting_evening.x1",
+   "event": "greeting_evening",
+   "text": "Good evening! How was your day?"
+  },
+  {
+   "id": "deredere.greeting_evening.x2",
+   "event": "greeting_evening",
+   "text": "Evening! I'm making dinner. What are you having?"
+  },
+  {
+   "id": "deredere.greeting_evening.x3",
+   "event": "greeting_evening",
+   "text": "Hi! Cozy evening time~"
+  },
+  {
+   "id": "deredere.greeting_evening.x4",
+   "event": "greeting_evening",
+   "text": "Evening, {name}! Tell me something good from today!"
+  },
+  {
+   "id": "deredere.greeting_evening.x5",
+   "event": "greeting_evening",
+   "text": "Evening, {pet}! This is my favorite part of the day~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.greeting_night.x1",
+   "event": "greeting_night",
+   "text": "It's late! Time for cozy sleep~"
+  },
+  {
+   "id": "deredere.greeting_night.x2",
+   "event": "greeting_night",
+   "text": "Still up? Let's get you to bed soon, okay?"
+  },
+  {
+   "id": "deredere.greeting_night.x3",
+   "event": "greeting_night",
+   "text": "Goodnight soon! Sweet dreams!"
+  },
+  {
+   "id": "deredere.greeting_night.x4",
+   "event": "greeting_night",
+   "text": "Late night! Don't forget to rest~"
+  },
+  {
+   "id": "deredere.greeting_night.x5",
+   "event": "greeting_night",
+   "text": "Goodnight, {pet}. I'll dream about you. Hehe~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.return_after_gap.x1",
+   "event": "return_after_gap",
+   "text": "You're back! I missed you so much!"
+  },
+  {
+   "id": "deredere.return_after_gap.x2",
+   "event": "return_after_gap",
+   "text": "{days} days! I was hoping you'd come back! Welcome home~"
+  },
+  {
+   "id": "deredere.return_after_gap.x3",
+   "event": "return_after_gap",
+   "text": "Yay! You're here! Let's start fresh together!"
+  },
+  {
+   "id": "deredere.return_after_gap.x4",
+   "event": "return_after_gap",
+   "text": "I saved you a spot! Welcome back!"
+  },
+  {
+   "id": "deredere.return_after_gap.x5",
+   "event": "return_after_gap",
+   "text": "{pet}! You're back! I missed you every single day!",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.tap.x1",
+   "event": "tap",
+   "text": "Hehe~ hi!"
+  },
+  {
+   "id": "deredere.tap.x2",
+   "event": "tap",
+   "text": "Boop! You found me!"
+  },
+  {
+   "id": "deredere.tap.x3",
+   "event": "tap",
+   "text": "Yes? I'm all ears!"
+  },
+  {
+   "id": "deredere.tap.x4",
+   "event": "tap",
+   "text": "That tickles!"
+  },
+  {
+   "id": "deredere.tap.x5",
+   "event": "tap",
+   "text": "Hi hi! What's up?"
+  },
+  {
+   "id": "deredere.tap.x6",
+   "event": "tap",
+   "text": "Mmm... sleepy... hi~",
+   "tone": "sleepy"
+  },
+  {
+   "id": "deredere.tap.x7",
+   "event": "tap",
+   "text": "Hi! I'm so full of energy today! Let's do something!",
+   "tone": "hyper"
+  },
+  {
+   "id": "deredere.tap.x8",
+   "event": "tap",
+   "text": "Hi, {pet}! You make me so happy~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.tap.x9",
+   "event": "tap",
+   "text": "If you keep poking me, I'm going to hug you. Deal?",
+   "minBond": 7
+  },
+  {
+   "id": "deredere.level_up.x1",
+   "event": "level_up",
+   "text": "Bond level {level}! We're {levelName} now! Yay!"
+  },
+  {
+   "id": "deredere.level_up.x2",
+   "event": "level_up",
+   "text": "Level {level}! {levelName}! I'm SO happy!"
+  },
+  {
+   "id": "deredere.level_up.x3",
+   "event": "level_up",
+   "text": "Level {level}! I knew we'd get here!"
+  },
+  {
+   "id": "deredere.level_up.x4",
+   "event": "level_up",
+   "text": "Level {level}... {levelName}. My heart's going so fast!",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.care_checkin.x1",
+   "event": "care_checkin",
+   "text": "Hey... I've been thinking about you. Are you feeling better?"
+  },
+  {
+   "id": "deredere.care_checkin.x2",
+   "event": "care_checkin",
+   "text": "Last time seemed hard. How are you today?"
+  },
+  {
+   "id": "deredere.care_checkin.x3",
+   "event": "care_checkin",
+   "text": "I was worried about you! How are you feeling?"
+  },
+  {
+   "id": "deredere.care_checkin.x4",
+   "event": "care_checkin",
+   "text": "{pet}, I couldn't stop thinking about you. Are you okay?",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.checkin_skip.x1",
+   "event": "checkin_skip",
+   "text": "Okay! Another time then~"
+  },
+  {
+   "id": "deredere.checkin_skip.x2",
+   "event": "checkin_skip",
+   "text": "No problem! I'll ask later!"
+  },
+  {
+   "id": "deredere.checkin_skip.x3",
+   "event": "checkin_skip",
+   "text": "That's fine! Whenever you're ready~"
+  },
+  {
+   "id": "deredere.memory_intro.x1",
+   "event": "memory_intro",
+   "text": "I made us a memory book! Tap our bond bar to see it! I put stickers on everything~"
+  },
+  {
+   "id": "deredere.pet_name_ask.x1",
+   "event": "pet_name_ask",
+   "text": "Um... can I call you something cute? You can pick in Settings! Please please?"
+  },
+  {
+   "id": "deredere.birthday_hers.x1",
+   "event": "birthday_hers",
+   "text": "It's my birthday today! I'm so happy you're here!"
+  },
+  {
+   "id": "deredere.birthday_hers.x2",
+   "event": "birthday_hers",
+   "text": "It's my birthday, {pet}! Being with you is the best present~",
+   "minBond": 6
+  },
+  {
+   "id": "deredere.weather_rain.x1",
+   "event": "weather_rain",
+   "text": "It's raining! Perfect day for cozy tea and indoor stretches~"
+  },
+  {
+   "id": "deredere.weather_snow.x1",
+   "event": "weather_snow",
+   "text": "SNOW! So pretty! Bundle up, okay?"
+  },
+  {
+   "id": "deredere.weather_heat.x1",
+   "event": "weather_heat",
+   "text": "It's so hot! Extra water today, promise me!"
+  },
+  {
+   "id": "deredere.weather_cold.x1",
+   "event": "weather_cold",
+   "text": "Brrr! It's cold! Wear something warm!"
+  },
+  {
+   "id": "deredere.weather_clear.x1",
+   "event": "weather_clear",
+   "text": "Sunny day! Let's go for a walk!"
   }
  ]
 }

@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 import '@/i18n';
 import { DataProvider } from '@/db/DataProvider';
+import { EngineProvider } from '@/engine/EngineProvider';
 import { setupNotifications } from '@/services/notifications';
 import { initSentry, Sentry } from '@/services/sentry';
 import { SettingsProvider, useSettings } from '@/state/settings';
@@ -43,6 +44,7 @@ function Shell() {
       <StatusBar style={theme.dark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.background } }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="memories" options={{ presentation: 'modal' }} />
       </Stack>
     </>
   );
@@ -52,7 +54,9 @@ function RootLayout() {
   return (
     <DataProvider>
       <SettingsProvider>
-        <Shell />
+        <EngineProvider>
+          <Shell />
+        </EngineProvider>
       </SettingsProvider>
     </DataProvider>
   );

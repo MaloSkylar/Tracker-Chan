@@ -53,5 +53,16 @@ export function createSqliteRepo(db: SQLiteDatabase): Repo {
       );
       return row?.total ?? 0;
     },
+    async logMood(score) {
+      const now = nowIso();
+      await db.runAsync('INSERT INTO mood_logs (id, logged_at, score, updated_at) VALUES (?, ?, ?, ?)', newId(), now, score, now);
+    },
+    async moodToday() {
+      const row = await db.getFirstAsync<{ score: number }>(
+        'SELECT score FROM mood_logs WHERE deleted_at IS NULL AND logged_at >= ? ORDER BY logged_at DESC LIMIT 1',
+        startOfToday().toISOString(),
+      );
+      return row?.score ?? null;
+    },
   };
 }

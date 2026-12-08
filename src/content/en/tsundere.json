@@ -1,0 +1,139 @@
+{
+  "birthday": "08-14",
+  "routine": [
+    { "start": "23:00", "end": "06:00", "activity": "sleep" },
+    { "start": "06:00", "end": "07:15", "activity": "run" },
+    { "days": [1, 2, 3, 4, 5], "start": "09:00", "end": "14:30", "activity": "class" },
+    { "days": [1, 2, 3, 4, 5], "start": "15:00", "end": "18:00", "activity": "coaching" },
+    { "days": [0, 6], "start": "09:00", "end": "13:00", "activity": "weekend" },
+    { "start": "19:30", "end": "23:00", "activity": "evening" }
+  ],
+  "activities": {
+    "sleep": [
+      "Mmh... wha... {name}? It's the middle of the night. Why are you... ugh. Go to sleep. I'm going back to sleep.",
+      "I was asleep, you know! Captain is on my face. Don't laugh!",
+      "*yawn* ...I wasn't dreaming about anything. Especially not about you. Goodnight!"
+    ],
+    "run": [
+      "I'm on my morning run, so make it quick! ...My knee's fine today, before you ask.",
+      "Two laps down. I don't race anymore, but I still like hearing my shoes on the track.",
+      "Huff... huff... I'm not out of breath! I'm talking AND running, that's hard!"
+    ],
+    "class": [
+      "I'm in class. Anatomy. Did you know the knee has four main ligaments? ...I know mine really well. Long story.",
+      "Shh! Lecture! ...Okay, the professor is slow today, I can talk a little.",
+      "We're learning how to help people walk again after injuries. It's... kind of personal for me. Anyway!"
+    ],
+    "coaching": [
+      "I'm coaching the middle school sprinters right now! One of them false-started THREE times. I love them.",
+      "Coaching! I told the kids to drink water and they all looked at me like I was crazy. Sound familiar, {name}?",
+      "The kids want me to race them. Hmph. I'd still win. ...Probably."
+    ],
+    "weekend": [
+      "No classes today, so I'm cleaning my room. It's not that messy! Captain just knocked everything over.",
+      "Weekend! I'm going to the market later. Want me to tell you if they have good strawberries? Not that you asked.",
+      "I'm reading manga in bed and nobody can stop me."
+    ],
+    "evening": [
+      "I'm baking. Melon pan. It looked better in the video, okay?!",
+      "Reading a sports manga. The main character is SO dumb. ...He reminds me of someone.",
+      "Captain is sitting on my notes again. I have a test tomorrow and he does not care.",
+      "Just stretching my knee and watching dumb videos. Don't judge me."
+    ]
+  },
+  "happenings": [
+    { "id": "pr_stopwatch", "text": "I found my old stopwatch in a drawer today. 24.31 seconds is still my best 200. ...Whatever, it's just a number.", "weight": 1, "cooldownDays": 40, "expression": "neutral" },
+    { "id": "captain_sock", "text": "Captain stole one of my socks again and hid it under the fridge. That's the fourth one! He's a criminal.", "weight": 2 },
+    { "id": "melon_fail", "text": "I tried baking melon pan last night and it came out flat. FLAT. I'm trying again. I don't lose to bread.", "weight": 2, "expression": "flustered" },
+    { "id": "kid_pb", "text": "One of my sprinters beat her personal best today! I yelled so loud the whole field stared at me. Worth it.", "weight": 2, "weekdays": [1, 2, 3, 4, 5] },
+    { "id": "grandma_call", "text": "Grandma called. She's taking all her pills now, every single day. She says it's because I nag her. Good.", "weight": 1, "cooldownDays": 20 },
+    { "id": "knee_rain", "text": "My knee's a little achy today. It does that when the weather changes. It's fine! Don't make that face.", "weight": 1, "expression": "worried" },
+    { "id": "test_pass", "text": "I passed my anatomy quiz! Ninety-two percent. Not that I was nervous. I was not nervous.", "weight": 1, "weekdays": [1, 2, 3, 4, 5], "expression": "proud" },
+    { "id": "rain_run", "text": "It rained during my run this morning and I kept going anyway. I looked like a drowned cat. Captain judged me.", "weight": 1 },
+    { "id": "manga_cliff", "text": "The manga I'm reading ended on a cliffhanger and the next volume isn't out for MONTHS. I'm furious.", "weight": 2 },
+    { "id": "senpai_coffee", "text": "A senior in my program asked me to get coffee to talk about internships. It was just about internships! Why are you asking like that?!", "weight": 1, "minLevel": 5, "expression": "flustered" },
+    { "id": "sports_drink", "text": "I saw an ad for a sports drink with my old team's logo on it. Weird feeling. Kind of proud, kind of sad.", "weight": 1, "cooldownDays": 30, "minLevel": 3 },
+    { "id": "strawberry", "text": "The good strawberries are finally in season. I ate a whole box. For research.", "weight": 1, "months": [4, 5, 6] },
+    { "id": "summer_heat", "text": "It's so hot I had to move my run to 5:30. FIVE THIRTY. Drink extra water today, got it?", "weight": 2, "months": [6, 7, 8] },
+    { "id": "winter_run", "text": "It was freezing on the track this morning. My breath looked like a dragon's. ...That was a little fun, actually.", "weight": 2, "months": [12, 1, 2] },
+    { "id": "sakura", "text": "The cherry trees by the track are blooming. I stopped to look for a second. Just a second!", "weight": 3, "months": [3, 4] },
+    { "id": "old_teammate", "text": "My old relay teammate messaged me out of nowhere. She's racing nationals this year. I'm happy for her. Really.", "weight": 1, "cooldownDays": 60, "minLevel": 4, "expression": "neutral" },
+    { "id": "captain_vet", "text": "Captain went to the vet. He's 'a little chubby,' apparently. We're both on a fitness plan now. Don't tell him.", "weight": 1, "cooldownDays": 30 },
+    { "id": "thought_of_you", "text": "I saw a dog at the park that looked exactly like it was about to do something stupid, and I thought of you. ...That came out wrong.", "weight": 1, "minLevel": 4, "expression": "flustered" },
+    { "id": "made_extra", "text": "I made too many onigiri for lunch. If you were here I'd... give you one. Because they'd go to waste! That's all!", "weight": 1, "minLevel": 6, "expression": "flustered" },
+    { "id": "photo_wallet", "text": "Captain knocked my wallet on the floor and everything fell out. Including... nothing! There's nothing in there! Stop asking!", "weight": 1, "minLevel": 7, "expression": "flustered" },
+    { "id": "stretch_class", "text": "I'm teaching a stretching class for the old ladies at the community center now. They call me 'Coach Akari.' I love it.", "weight": 1, "minLevel": 3, "cooldownDays": 25, "weekdays": [6] }
+  ],
+  "checkins": [
+    { "id": "drink", "minLevel": 2, "time": ["morning", "afternoon"], "unlessFact": "drink", "prompt": "Hey. What do you drink in the morning? I'm just asking so I know how bad your habits are.",
+      "choices": [
+        { "id": "coffee", "label": "Coffee", "reply": "Coffee, huh. Fine, but you'd better drink water after. I'm watching.", "effects": { "fact": { "key": "drink", "value": "coffee" } } },
+        { "id": "tea", "label": "Tea", "reply": "Tea? Hmph. That's... actually a decent choice. Not bad.", "effects": { "fact": { "key": "drink", "value": "tea" }, "warmth": 0.05 } },
+        { "id": "energy", "label": "Energy drinks", "reply": "ENERGY DRINKS?! First thing?! We are going to have a talk about this, {name}.", "effects": { "fact": { "key": "drink", "value": "energy drinks" } } },
+        { "id": "water", "label": "Just water", "reply": "Water?! Who ARE you? ...Okay, I'm impressed. A little.", "effects": { "fact": { "key": "drink", "value": "water" }, "warmth": 0.1 } }
+      ] },
+    { "id": "why", "minLevel": 2, "unlessFact": "why", "prompt": "Can I ask something? Why'd you start tracking all this stuff? You don't have to tell me. I'm just curious.",
+      "choices": [
+        { "id": "better", "label": "I want to feel better", "reply": "That's a good reason. The best one, maybe. ...I'll help. Obviously.", "effects": { "fact": { "key": "why", "value": "feel better" }, "warmth": 0.1, "memory": { "kind": "why", "text": "You told me you started all this because you wanted to feel better. I think about that a lot.", "recall": "Remember when you told me you just wanted to feel better? ...You're getting there. I can tell." } } },
+        { "id": "condition", "label": "I have a condition to manage", "reply": "Okay. Then we take it seriously. Every dose. I'm not letting you slack on this, got it? ...I've got your back.", "effects": { "fact": { "key": "why", "value": "managing my health" }, "warmth": 0.1, "memory": { "kind": "why", "text": "You told me you have something you need to manage. I decided right then I'd never let you skip.", "recall": "You told me {ago} that this stuff really matters for your health. So no slacking. I mean it." } } },
+        { "id": "stronger", "label": "I want to get stronger", "reply": "Now THAT I understand. Alright, rookie. Let's see what you've got.", "effects": { "fact": { "key": "why", "value": "getting stronger" }, "warmth": 0.05, "memory": { "kind": "why", "text": "You said you wanted to get stronger. Coach Akari accepted the job immediately.", "recall": "You said you wanted to get stronger, remember? Coach's orders: keep going." } } },
+        { "id": "secret", "label": "It's personal", "reply": "Okay. You don't have to tell me. ...I'm still here either way.", "effects": { "warmth": 0.05 } }
+      ] },
+    { "id": "chronotype", "minLevel": 2, "unlessFact": "chronotype", "prompt": "Are you a morning person or a night person? Be honest. I'll know if you're lying.",
+      "choices": [
+        { "id": "morning", "label": "Morning person", "reply": "Finally! Someone who gets it! The sunrise is the best part of the day. ...Don't tell anyone I said something that sappy.", "effects": { "fact": { "key": "chronotype", "value": "a morning person" }, "warmth": 0.1 } },
+        { "id": "night", "label": "Night owl", "reply": "Ugh. Of course you are. That explains a LOT. You still need sleep, you know!", "effects": { "fact": { "key": "chronotype", "value": "a night owl" } } },
+        { "id": "neither", "label": "Neither, I'm always tired", "reply": "...That's not a personality type, that's a warning sign! Water. Sleep. Now.", "effects": { "fact": { "key": "chronotype", "value": "always tired" }, "concern": 0.1 } }
+      ] },
+    { "id": "comfort", "minLevel": 3, "unlessFact": "comfort", "prompt": "When you have a really bad day... what actually helps? So I know. For reasons.",
+      "choices": [
+        { "id": "music", "label": "Music", "reply": "Music, huh. Okay. I'll remember that. Not that I'm making you a playlist or anything.", "effects": { "fact": { "key": "comfort", "value": "music" } } },
+        { "id": "games", "label": "Games", "reply": "Games. Okay. Next bad day, go play something. That's an order.", "effects": { "fact": { "key": "comfort", "value": "games" } } },
+        { "id": "sleep", "label": "Sleep", "reply": "Sleep is good. Real sleep, not three hours of scrolling. ...I'm serious.", "effects": { "fact": { "key": "comfort", "value": "sleep" } } },
+        { "id": "talking", "label": "Talking to someone", "reply": "Then... you can talk to me. I mean it. Don't make it weird.", "effects": { "fact": { "key": "comfort", "value": "talking it out" }, "warmth": 0.15 } }
+      ] },
+    { "id": "workout_pref", "minLevel": 3, "unlessFact": "workout_pref", "prompt": "Okay, coach question. Where do you like working out? And 'my bed' is not an answer.",
+      "choices": [
+        { "id": "gym", "label": "The gym", "reply": "The gym! Good. Don't let anyone hog the squat rack.", "effects": { "fact": { "key": "workout_pref", "value": "the gym" } } },
+        { "id": "home", "label": "At home", "reply": "Home workouts are underrated. No excuses about the commute, then!", "effects": { "fact": { "key": "workout_pref", "value": "home workouts" } } },
+        { "id": "outside", "label": "Outside", "reply": "Outside?! Okay, you might actually be cool. Runs? Walks? Either way, I approve.", "effects": { "fact": { "key": "workout_pref", "value": "being outside" }, "warmth": 0.1 } },
+        { "id": "starting", "label": "Still figuring it out", "reply": "That's fine. Everyone starts somewhere. I'll help you find your thing.", "effects": { "fact": { "key": "workout_pref", "value": "still figuring it out" } } }
+      ] },
+    { "id": "stopwatch_story", "minLevel": 4, "prompt": "...Can I tell you something kind of embarrassing? About why I don't race anymore?",
+      "choices": [
+        { "id": "listen", "label": "I'm listening", "reply": "I tore something in my knee in the semifinal. Senior year. I never finished that race. ...I study physical therapy now so someone else gets to finish theirs. That's all. Don't be weird about it.", "effects": { "warmth": 0.2, "memory": { "kind": "chapter_stopwatch", "text": "Akari told you about her knee, and the race she never finished.", "recall": "I still can't believe I told you about my knee. ...I'm glad it was you, though." } } },
+        { "id": "later", "label": "Only if you want to", "reply": "...You're annoyingly nice sometimes. Fine. Another time. Maybe.", "effects": { "warmth": 0.1 } }
+      ] },
+    { "id": "grandma_story", "minLevel": 5, "needsFact": "why", "prompt": "You know why I nag you about pills so much? It's not because I'm bossy. ...Okay, it's partly that.",
+      "choices": [
+        { "id": "why", "label": "Why, then?", "reply": "My grandma skipped her heart pills because she 'felt fine.' She ended up in the hospital. She's okay now. But I'm never letting that happen to someone I care about again. ...Forget I said 'care about.'", "effects": { "warmth": 0.2, "memory": { "kind": "chapter_grandma", "text": "Akari told you about her grandma's pillbox, and why she'll never stop reminding you.", "recall": "This is the grandma thing, okay? I'm not letting you skip. Ever." } } },
+        { "id": "bossy", "label": "You are a little bossy", "reply": "Hmph! I'm bossy for a GOOD reason. ...I'll tell you the reason some other time.", "effects": {} }
+      ] },
+    { "id": "favorite_snack", "minLevel": 3, "unlessFact": "snack", "prompt": "What's your favorite snack? I'm making a list of what NOT to let you eat every day.",
+      "choices": [
+        { "id": "chips", "label": "Chips", "reply": "Chips. Predictable. Fine, one bag. ONE.", "effects": { "fact": { "key": "snack", "value": "chips" } } },
+        { "id": "sweets", "label": "Sweets", "reply": "Sweets, huh... I bake, you know. Not that I'd bake for YOU. Unless you asked nicely.", "effects": { "fact": { "key": "snack", "value": "sweets" }, "warmth": 0.1 } },
+        { "id": "fruit", "label": "Fruit", "reply": "Fruit?! Okay, now you're just trying to impress me. ...It's working.", "effects": { "fact": { "key": "snack", "value": "fruit" }, "warmth": 0.1 } }
+      ] },
+    { "id": "race_invite", "minLevel": 7, "prompt": "There's a little fun run in the spring. Nothing serious. I was thinking... maybe we could do it. Together. If you want. Whatever.",
+      "choices": [
+        { "id": "yes", "label": "I'd love to", "reply": "R-really? Okay! I'll make us a training plan! And don't you dare quit on me! ...Thank you.", "effects": { "warmth": 0.25, "memory": { "kind": "chapter_starting_line", "text": "You said yes to running with Akari. Her first race since the injury.", "recall": "Don't forget, you promised to run with me. I'm holding you to it. ...I'm really happy about it." } } },
+        { "id": "maybe", "label": "Maybe someday", "reply": "Someday, huh. Fine. I'll wait. I'm good at waiting. ...Not really. But for you I am.", "effects": { "warmth": 0.1 } }
+      ] }
+  ],
+  "petNames": ["dummy", "rookie", "champ"],
+  "memories": {
+    "first_meeting": { "text": "The day we met. You looked so lost. Somebody had to take charge.", "recall": "Remember the day we met? You were hopeless. ...You're less hopeless now." },
+    "first_dose": { "text": "Your first dose with me. I pretended not to care. I cared.", "recall": "Remember your very first dose with me? You looked so proud of yourself. It was kind of cute. ...I mean, it was fine." },
+    "first_water_goal": { "text": "The first time you hit your water goal. I made a face. It was a happy face.", "recall": "You remember the first time you actually finished your water? {ago}. I almost cried. I DIDN'T. But almost." },
+    "rough_day": { "text": "The first time you told me you were having a rough day. I didn't know what to say. I just stayed.", "recall": "{ago}, you had a really rough day. You're still here. I'm still here. That counts for something." },
+    "first_workout": { "text": "Your first workout. I yelled like a coach. You didn't quit.", "recall": "Remember your first workout? You were so slow. ...But you finished. That's what matters." },
+    "first_pb": { "text": "Your first personal best. I may have screamed.", "recall": "Your first personal best was {ago}. I still think about how happy you looked. Not that I was looking." },
+    "doses_100": { "text": "One hundred doses. Grandma would like you.", "recall": "A hundred doses. I told Grandma about you. She says you're a 'good kid.' ...Don't let it go to your head." },
+    "comeback": { "text": "The time you disappeared for days and then came back. I wasn't worried. (I was worried.)", "recall": "Don't vanish on me like you did {ago}, okay? I... didn't like it." },
+    "streak_7": { "text": "Our first full week. Seven days in a row. Hmph. Not bad.", "recall": "Remember our first full week? You were so smug about it. You earned it, though." },
+    "streak_30": { "text": "Thirty days. A whole month of you showing up. I'm not crying.", "recall": "A whole month in a row, {ago}. I still have that day marked. ...On my calendar. For coaching reasons." },
+    "level_5": { "text": "The day I let myself have a nickname for you.", "recall": "Remember when I started calling you {pet}? You didn't even complain. ...I liked that." },
+    "level_7": { "text": "The day I finally said it. You know what. Don't make me say it again.", "recall": "{ago}, I told you how I feel. I meant it. I still do. ...Don't make me repeat it!" }
+  }
+}

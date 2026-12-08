@@ -14,6 +14,7 @@ interface Store {
   meds: { medication: Medication; config: ScheduleConfig }[];
   doses: (DoseLogLite & { status: string })[];
   water: { logged_at: string; amount_ml: number }[];
+  moods?: { logged_at: string; score: number }[];
 }
 
 const KEY = 'trackerchan.store.v1';
@@ -67,6 +68,14 @@ function createWebRepo(): Repo {
     async waterTodayMl() {
       const start = startOfToday().toISOString();
       return store.water.filter((w) => w.logged_at >= start).reduce((sum, w) => sum + w.amount_ml, 0);
+    },
+    async logMood(score) {
+      (store.moods ??= []).push({ logged_at: nowIso(), score });
+      save(store);
+    },
+    async moodToday() {
+      const start = startOfToday().toISOString();
+      return (store.moods ?? []).filter((m) => m.logged_at >= start).at(-1)?.score ?? null;
     },
   };
 }

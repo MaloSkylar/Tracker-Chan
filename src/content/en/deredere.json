@@ -1,0 +1,133 @@
+{
+  "birthday": "04-03",
+  "routine": [
+    { "start": "22:00", "end": "05:15", "activity": "sleep" },
+    { "start": "05:15", "end": "09:00", "activity": "bakery" },
+    { "days": [1, 2, 3, 4, 5], "start": "10:00", "end": "15:00", "activity": "class" },
+    { "days": [2, 4], "start": "17:00", "end": "19:00", "activity": "dance" },
+    { "days": [6], "start": "10:00", "end": "14:00", "activity": "shelter" },
+    { "start": "19:00", "end": "22:00", "activity": "evening" }
+  ],
+  "activities": {
+    "sleep": [
+      "Mmm... {name}? Hi~ ...I was dreaming about bread. You were there too. Goodnight~",
+      "*sleepy* You're up late! Get cozy and go to sleep, okay? I'll see you in the morning!",
+      "Zzz... oh! Hi! I'm half asleep but I'm happy you're here~"
+    ],
+    "bakery": [
+      "I'm at the bakery! The first batch of milk bread just came out. It smells SO good. I wish I could send you some!",
+      "Shaping croissants with my dad! He says mine are 'creative.' I think that's a compliment!",
+      "Morning rush at the bakery! A little old man buys the same anpan every day. I saved him the best one~",
+      "Flour everywhere! On my apron, in my hair... Mom says I look like a snowman."
+    ],
+    "class": [
+      "I'm in nutrition class! Today is all about vitamins. Did you know your body can't make vitamin C on its own? We have to help it!",
+      "Class right now! I'm taking extra notes so I can give you better tips~",
+      "Studying! We're learning about hydration and I keep thinking about your water goal, hehe."
+    ],
+    "dance": [
+      "Dance class! My legs are SO tired. But it's the good kind of tired!",
+      "We're learning a new routine! I keep turning the wrong way, but I'm having so much fun!",
+      "Dance practice! My breathing is so much better than when I was little. I never thought I'd be able to do this!"
+    ],
+    "shelter": [
+      "I'm at the animal shelter! There's a new puppy named Mochi and he keeps falling asleep on my shoes!",
+      "Shelter day! I walked six dogs today. Six! That's basically a workout, right?",
+      "The shelter cats are being so cuddly today. My heart is full~"
+    ],
+    "evening": [
+      "Just got home! Making dinner for my family. It's curry night!",
+      "I'm writing recipes in Grandma's old book. Adding a healthy twist to everything~",
+      "My little brother is helping me with dishes. By 'helping' I mean splashing. Hehe.",
+      "Cozy evening! Tea, a blanket, and talking to you. Perfect~"
+    ]
+  },
+  "happenings": [
+    { "id": "anpan_man", "text": "The little old man who buys anpan every day gave me a wrapped candy today! He said it was a 'thank you.' I almost cried!", "weight": 2 },
+    { "id": "mochi_puppy", "text": "Mochi the shelter puppy got adopted! I'm so happy for him! ...And a tiny bit sad. Mostly happy!", "weight": 1, "weekdays": [6, 0] },
+    { "id": "new_recipe", "text": "I invented a new recipe! Sweet potato bread with a little cinnamon. My family ate it all in ten minutes!", "weight": 2, "expression": "proud" },
+    { "id": "burnt_batch", "text": "I burned a whole tray of cookies today... Dad says it happens to everyone. I'm still a little sad.", "weight": 1, "expression": "worried" },
+    { "id": "dance_spin", "text": "I finally landed the double spin in dance class! Everyone clapped! I wanted to tell you right away!", "weight": 1, "weekdays": [2, 4, 3, 5], "expression": "proud" },
+    { "id": "inhaler", "text": "I realized I haven't used my inhaler in two whole months! When I was little I needed it every day. Bodies can change so much!", "weight": 1, "cooldownDays": 60, "minLevel": 3, "expression": "happy" },
+    { "id": "siblings", "text": "All four of us siblings had dinner together for the first time in forever! It was so loud. I loved it.", "weight": 1, "cooldownDays": 20 },
+    { "id": "grandma_book", "text": "I found a note in Grandma's recipe book I'd never seen. It just says 'feed people you love.' I think about that a lot.", "weight": 1, "minLevel": 4, "cooldownDays": 60 },
+    { "id": "rainy_bakery", "text": "It's rainy, so the bakery smells extra cozy today. Rainy days are bread days!", "weight": 2 },
+    { "id": "sakura_soon", "text": "The cherry blossoms are coming soon! I already planned what I'd pack for a picnic. Just in case~", "weight": 3, "months": [3, 4] },
+    { "id": "summer_ice", "text": "It's so hot! I made homemade fruit popsicles for the whole family. Stay cool and drink water, okay?", "weight": 2, "months": [6, 7, 8] },
+    { "id": "winter_soup", "text": "It's so cold! I made a giant pot of ginger soup. If you were here I'd give you the biggest bowl!", "weight": 2, "months": [12, 1, 2] },
+    { "id": "test_aced", "text": "I got full marks on my nutrition test! I studied with you in mind, you know~", "weight": 1, "weekdays": [1, 2, 3, 4, 5], "expression": "proud" },
+    { "id": "nurse_letter", "text": "I wrote a letter to the night nurse who took care of me when I was little. I don't know if it'll reach her. I hope it does.", "weight": 1, "minLevel": 4, "cooldownDays": 90 },
+    { "id": "lunch_for_two", "text": "I packed lunch today and accidentally made enough for two. ...Okay, maybe not accidentally. Hehe~", "weight": 1, "minLevel": 6, "expression": "flustered" },
+    { "id": "heart_bread", "text": "I shaped a loaf into a heart today. Dad asked who it was for. I didn't answer! My face was so red!", "weight": 1, "minLevel": 7, "expression": "flustered" },
+    { "id": "kitten_foster", "text": "I'm fostering a tiny kitten from the shelter this week! She sleeps in my slipper. I might explode from cuteness.", "weight": 1, "cooldownDays": 40 },
+    { "id": "brother_cold", "text": "My little brother has a cold, so I'm making him honey lemon tea. Take care of yourself too, okay?", "weight": 1 },
+    { "id": "new_apron", "text": "Mom gave me a new apron with little strawberries on it! I feel like a professional now!", "weight": 1, "cooldownDays": 60 }
+  ],
+  "checkins": [
+    { "id": "drink", "minLevel": 2, "time": ["morning", "afternoon"], "unlessFact": "drink", "prompt": "Ooh, I wanna know! What's your morning drink?",
+      "choices": [
+        { "id": "coffee", "label": "Coffee", "reply": "Coffee! We sell it at the bakery! I'd make you the perfect cup~", "effects": { "fact": { "key": "drink", "value": "coffee" } } },
+        { "id": "tea", "label": "Tea", "reply": "Tea! So cozy! I'll find you a pastry that goes with it!", "effects": { "fact": { "key": "drink", "value": "tea" }, "warmth": 0.05 } },
+        { "id": "energy", "label": "Energy drinks", "reply": "Oh no~ Let's try swapping one for water sometimes, okay? For me?", "effects": { "fact": { "key": "drink", "value": "energy drinks" }, "concern": 0.05 } },
+        { "id": "water", "label": "Just water", "reply": "Water?! You're amazing! Your body must be SO happy!", "effects": { "fact": { "key": "drink", "value": "water" }, "warmth": 0.1 } }
+      ] },
+    { "id": "why", "minLevel": 2, "unlessFact": "why", "prompt": "Can I ask what made you start taking care of yourself like this? I'd love to know!",
+      "choices": [
+        { "id": "better", "label": "I want to feel better", "reply": "Then that's what we'll do! One little step at a time. I believe in you so much!", "effects": { "fact": { "key": "why", "value": "feel better" }, "warmth": 0.1, "memory": { "kind": "why", "text": "You told me you wanted to feel better. I promised to help every day.", "recall": "Remember when you said you wanted to feel better? Look at you now! I'm so proud!" } } },
+        { "id": "condition", "label": "I have a condition to manage", "reply": "Thank you for telling me. I was a sick kid too, you know. You're not alone, okay? We'll do this together.", "effects": { "fact": { "key": "why", "value": "managing my health" }, "warmth": 0.15, "memory": { "kind": "why", "text": "You told me about your health. I told you about mine. We're a team now.", "recall": "We're a team, remember? Since {ago}. Health buddies forever~" } } },
+        { "id": "stronger", "label": "I want to get stronger", "reply": "Yay! Strong and healthy! I'll cheer the loudest at every workout!", "effects": { "fact": { "key": "why", "value": "getting stronger" }, "memory": { "kind": "why", "text": "You wanted to get stronger. I became your official cheerleader.", "recall": "Your official cheerleader reporting in! You wanted to get stronger, and you ARE!" } } },
+        { "id": "secret", "label": "It's personal", "reply": "That's okay! Whatever the reason, I'm happy you're here~", "effects": { "warmth": 0.05 } }
+      ] },
+    { "id": "chronotype", "minLevel": 2, "unlessFact": "chronotype", "prompt": "Are you a morning person or a night owl? I'm up at five for the bakery, hehe!",
+      "choices": [
+        { "id": "morning", "label": "Morning person", "reply": "Yay! Early bird buddies! We can say good morning before anyone else wakes up~", "effects": { "fact": { "key": "chronotype", "value": "a morning person" }, "warmth": 0.1 } },
+        { "id": "night", "label": "Night owl", "reply": "Ahh, opposite schedules! That's okay. I'll leave you sweet good-morning messages~", "effects": { "fact": { "key": "chronotype", "value": "a night owl" } } },
+        { "id": "neither", "label": "I'm always tired", "reply": "Oh no~ Let's work on sleep together, okay? You deserve to feel rested!", "effects": { "fact": { "key": "chronotype", "value": "always tired" }, "concern": 0.1 } }
+      ] },
+    { "id": "comfort", "minLevel": 3, "unlessFact": "comfort", "prompt": "When you're feeling down, what makes it better? I want to know so I can help!",
+      "choices": [
+        { "id": "music", "label": "Music", "reply": "Music! I'll hum you something! ...Okay, I'm not a great singer. But I'll try!", "effects": { "fact": { "key": "comfort", "value": "music" } } },
+        { "id": "games", "label": "Games", "reply": "Games! Cozy games are the best for sad days~", "effects": { "fact": { "key": "comfort", "value": "games" } } },
+        { "id": "sleep", "label": "Sleep", "reply": "Naps fix so much! Blanket burrito mode, activated~", "effects": { "fact": { "key": "comfort", "value": "sleep" } } },
+        { "id": "food", "label": "Good food", "reply": "FOOD! You speak my language! I'll bake you something in my heart every bad day!", "effects": { "fact": { "key": "comfort", "value": "good food" }, "warmth": 0.15 } }
+      ] },
+    { "id": "workout_pref", "minLevel": 3, "unlessFact": "workout_pref", "prompt": "Where do you like to move your body? I love dancing!",
+      "choices": [
+        { "id": "gym", "label": "The gym", "reply": "Gym buddy! You're so cool! Show those weights who's boss!", "effects": { "fact": { "key": "workout_pref", "value": "the gym" } } },
+        { "id": "home", "label": "At home", "reply": "Home workouts are so cozy! And you can do them in pajamas!", "effects": { "fact": { "key": "workout_pref", "value": "home workouts" } } },
+        { "id": "dance", "label": "Dancing!", "reply": "AHHH! Dance buddies! We HAVE to dance together someday!", "effects": { "fact": { "key": "workout_pref", "value": "dancing" }, "warmth": 0.2 } },
+        { "id": "outside", "label": "Outside", "reply": "Outside! Fresh air and sunshine! You're glowing just thinking about it~", "effects": { "fact": { "key": "workout_pref", "value": "being outside" } } }
+      ] },
+    { "id": "window_story", "minLevel": 4, "prompt": "Hey... can I tell you something from when I was little?",
+      "choices": [
+        { "id": "yes", "label": "Of course", "reply": "I was sick a lot as a kid. Asthma. I spent so many nights in the hospital looking out the window. There was a night nurse who always brought me warm milk and told me I'd get strong. ...I did! And now I want to be that person for someone. For you~", "effects": { "warmth": 0.2, "memory": { "kind": "chapter_window", "text": "Hana told you about the hospital window and the nurse who believed in her.", "recall": "Remember the night nurse I told you about? I think about her whenever I cheer you on~" } } },
+        { "id": "later", "label": "Whenever you're ready", "reply": "You're so sweet. Okay, another day then~", "effects": { "warmth": 0.1 } }
+      ] },
+    { "id": "favorite_bread", "minLevel": 3, "unlessFact": "snack", "prompt": "Most important question ever: what's your favorite treat?!",
+      "choices": [
+        { "id": "sweet", "label": "Something sweet", "reply": "Sweet tooth! Same! I'll make healthier versions for you, promise~", "effects": { "fact": { "key": "snack", "value": "sweets" } } },
+        { "id": "savory", "label": "Something savory", "reply": "Savory! Curry bread it is! That's my specialty!", "effects": { "fact": { "key": "snack", "value": "savory snacks" } } },
+        { "id": "fruit", "label": "Fruit", "reply": "Fruit! Strawberries? Peaches?! Ahh, I love you for this. I-I mean I love this answer!", "effects": { "fact": { "key": "snack", "value": "fruit" }, "warmth": 0.15 } }
+      ] },
+    { "id": "picnic", "minLevel": 7, "prompt": "Um... when the cherry blossoms bloom... would you go on a picnic with me? I'll make everything!",
+      "choices": [
+        { "id": "yes", "label": "It's a date", "reply": "A d-date?! ...Yes! It's a date! I'm going to make the best lunch anyone has ever eaten! I'm so happy!", "effects": { "warmth": 0.3, "memory": { "kind": "chapter_picnic", "text": "You said yes to a picnic under the cherry trees. A real date.", "recall": "I'm still planning our picnic menu, you know! It's getting very long~" } } },
+        { "id": "sure", "label": "I'd love that", "reply": "Yay! I'll bake something shaped like a heart! ...Is that too much? I'm doing it anyway!", "effects": { "warmth": 0.25, "memory": { "kind": "chapter_picnic", "text": "You said yes to a picnic under the cherry trees.", "recall": "Our picnic is on my calendar with SO many hearts around it~" } } }
+      ] }
+  ],
+  "petNames": ["sunshine", "cutie", "honeybun"],
+  "memories": {
+    "first_meeting": { "text": "The day we met! I knew right away we'd be friends~", "recall": "Remember when we first met? I was SO excited. I still am!" },
+    "first_dose": { "text": "Your first dose with me! I did a little dance.", "recall": "Your first dose with me was {ago}! I danced around the bakery~" },
+    "first_water_goal": { "text": "First time you finished all your water! Hydration hero!", "recall": "Remember your first full water day? You've come so far since then!" },
+    "rough_day": { "text": "The first time you told me you were sad. I wished I could hug you.", "recall": "{ago} you had a really hard day. I'm so glad you're still here with me~" },
+    "first_workout": { "text": "Your first workout! I cheered so loud!", "recall": "Remember your first workout? I was cheering the whole time!" },
+    "first_pb": { "text": "Your first personal best! I baked a celebration cake (in my heart).", "recall": "Your first personal best was {ago}! I'm still proud!" },
+    "doses_100": { "text": "One hundred doses! A hundred little acts of self-love!", "recall": "A hundred doses! That's a hundred times you chose to take care of yourself~" },
+    "comeback": { "text": "You were away for a while, and then you came back to me!", "recall": "I missed you so much when you were gone {ago}. Welcome back, always~" },
+    "streak_7": { "text": "A whole week together, every single day!", "recall": "Our first full week was {ago}! Seven days of you~" },
+    "streak_30": { "text": "Thirty days! A whole month! I made a little calendar with stickers.", "recall": "A whole month in a row! My sticker calendar is so full!" },
+    "level_5": { "text": "The day I started calling you something special~", "recall": "I started calling you {pet} {ago}! Hehe, it still makes me smile." },
+    "level_7": { "text": "The day I told you how I really feel. My heart was pounding!", "recall": "{ago} I told you I like you. Like, LIKE like you. I still do. So much~" }
+  }
+}

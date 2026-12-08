@@ -2,9 +2,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, TextInput, View } from 'react-native';
 
+import { router } from 'expo-router';
+
 import { Character } from '@/characters/Character';
 import { Screen } from '@/components/Screen';
 import { Card, Icon, icons, SlantButton, SpeechBubble, Txt } from '@/components/ui';
+import { getContent } from '@/content';
+import { UNLOCK } from '@/engine/bond';
+import { useEngine } from '@/engine/EngineProvider';
 import { useLine } from '@/personality/useLine';
 import type { PersonalityId } from '@/personality/types';
 import { canUseTheme } from '@/services/purchases';
@@ -19,6 +24,9 @@ export default function SettingsScreen() {
   const { settings, theme, update } = useSettings();
   const c = theme.colors;
   const [n, setN] = useState(0);
+  const engine = useEngine();
+  const [customPet, setCustomPet] = useState('');
+  const petNames = getContent(settings.language, settings.personality).petNames;
   const preview = useLine({ event: 'dose_due', vars: { med: 'Vitamin D' } }, `${settings.personality}-${settings.intensity}-${n}`);
 
   return (
@@ -66,6 +74,39 @@ export default function SettingsScreen() {
         accessibilityLabel={t('settings.yourName')}
         style={{ height: 44, backgroundColor: c.card, color: c.text, paddingHorizontal: 12, fontFamily: fonts.bold, fontSize: 15 }}
       />
+
+      {engine ? (
+        <View style={{ gap: 8, marginTop: 6 }}>
+          <Txt weight="heavy">{t('settings.bond')} · {t('home.bondLevelName', { level: engine.level, name: engine.levelName })}</Txt>
+          <Txt weight="bold" muted style={{ fontSize: 13 }}>{t('settings.petName')}</Txt>
+          {engine.level < UNLOCK.petNames ? (
+            <Txt muted style={{ fontSize: 13 }}>{t('settings.petNameLocked', { level: UNLOCK.petNames })}</Txt>
+          ) : (
+            <>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                {[null, ...petNames].map((p) => (
+                  <SlantButton key={p ?? '_none'} label={p ?? t('settings.petNameNone')}
+                    variant={engine.state.petName === p ? 'accent' : 'quiet'} onPress={() => engine.setPetName(p)} />
+                ))}
+              </View>
+              <TextInput
+                value={customPet}
+                onChangeText={setCustomPet}
+                onSubmitEditing={() => { if (customPet.trim()) engine.setPetName(customPet); }}
+                onBlur={() => { if (customPet.trim()) engine.setPetName(customPet); }}
+                placeholder={t('settings.petNameCustom')}
+                placeholderTextColor={c.muted}
+                accessibilityLabel={t('settings.petNameCustom')}
+                style={{ height: 44, backgroundColor: c.card, color: c.text, paddingHorizontal: 12, fontFamily: fonts.bold, fontSize: 15 }}
+              />
+            </>
+          )}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            <SlantButton label={t('settings.openMemories')} variant="quiet" onPress={() => router.push('/memories')} />
+            {__DEV__ ? <SlantButton label={t('settings.devXp')} variant="quiet" onPress={() => engine.devAddXp(300)} /> : null}
+          </View>
+        </View>
+      ) : null}
 
       <Txt weight="heavy" style={{ marginTop: 6 }}>{t('settings.theme')}</Txt>
       {themeOrder.map((id) => {

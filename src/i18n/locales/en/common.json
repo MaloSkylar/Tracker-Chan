@@ -20,7 +20,14 @@
     "moodTitle": "Mood check-in",
     "moodSub": "How are you feeling?",
     "takenAt": "Taken {{time}}",
-    "empty": "Nothing scheduled yet. Add a med or a routine to get started."
+    "empty": "Nothing scheduled yet. Add a med or a routine to get started.",
+    "notNow": "Not now",
+    "tapForMore": "Tap for more",
+    "bondLevelName": "Lv {{level}} · {{name}}",
+    "maxLevel": "Max bond",
+    "moodPick": "How are you feeling?",
+    "moodLogged": "Logged today",
+    "memories": "Memories"
   },
   "meds": {
     "title": "MEDS",
@@ -59,7 +66,14 @@
     "language": "Language",
     "yourName": "Your name",
     "locked": "Premium",
-    "preview": "Preview line"
+    "preview": "Preview line",
+    "bond": "Bond",
+    "petName": "What she calls you",
+    "petNameLocked": "Unlocks at bond level {{level}}.",
+    "petNameNone": "Just my name",
+    "petNameCustom": "Or type your own",
+    "openMemories": "Open memory book",
+    "devXp": "Dev: +300 bond XP"
   },
   "personalities": {
     "tsundere": "Tsundere",
@@ -91,5 +105,44 @@
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "any": "Any level"
+  },
+  "bond": {
+    "levels": {
+      "stranger": "Stranger",
+      "acquaintance": "Acquaintance",
+      "friend": "Friend",
+      "goodFriend": "Good friend",
+      "closeFriend": "Close friend",
+      "crush": "Crush",
+      "dating": "Dating",
+      "sweethearts": "Sweethearts",
+      "partners": "Partners",
+      "soulmates": "Soulmates"
+    },
+    "unlocks": {
+      "checkins": "Lv 2: she starts asking about you",
+      "facts": "Lv 3: she remembers what you tell her",
+      "memoryBook": "Lv 4: memory book",
+      "petNames": "Lv 5: pet names",
+      "romance": "Lv 6: relationship mode"
+    }
+  },
+  "memories": {
+    "title": "Memory book",
+    "locked": "The memory book opens at bond level {{level}}. Keep showing up and she'll start keeping one.",
+    "empty": "No memories yet. They'll show up as you two spend time together.",
+    "knows": "What she knows about you",
+    "knowsEmpty": "Nothing yet. She'll ask you things as you get closer.",
+    "forget": "Forget",
+    "privacy": "This stays on your device. Tap Forget to remove anything you don't want her to remember.",
+    "close": "Close",
+    "facts": {
+      "drink": "Morning drink",
+      "why": "Why you started",
+      "chronotype": "Sleep type",
+      "comfort": "What helps on bad days",
+      "workout_pref": "Where you work out",
+      "snack": "Favorite snack"
+    }
   }
 }
