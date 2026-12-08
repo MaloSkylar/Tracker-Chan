@@ -1,5 +1,9 @@
 import { newId, nowIso } from './ids';
-import type { DaySummary, MedInput, MedWithSchedule, PrnStatus, ReminderPrefs, Repo, SupplyInfo } from './repo';
+import { exerciseById, type PlanItem } from '@/data/exercises';
+
+import type {
+  DaySummary, MedInput, MedWithSchedule, PrnStatus, ReminderPrefs, Repo, Routine, SessionSummary, SupplyInfo, WorkoutSession, WorkoutSet,
+} from './repo';
 import { addDays, dayKey, dosesOn, isLate, startOfDay, unitsPerDay } from './schedule';
 import type { Store } from './store';
 import type { DoseLog, DoseStatus, Medication, MedScheduleRow, ScheduleConfig } from './types';
@@ -23,6 +27,39 @@ function medRow(med: MedInput) {
     start_date: med.start_date ?? null,
     end_date: med.end_date ?? null,
   };
+}
+
+type Row = Record<string, string | number | null>;
+
+const toSession = (r: Row): WorkoutSession => ({
+  id: r.id as string,
+  name: (r.name as string) ?? '',
+  routineId: (r.routine_id as string) ?? null,
+  startedAt: r.started_at as string,
+  endedAt: (r.ended_at as string) ?? null,
+  status: r.status as WorkoutSession['status'],
+  plan: r.plan ? (JSON.parse(r.plan as string) as PlanItem[]) : [],
+});
+
+const toSet = (r: Row): WorkoutSet => ({
+  id: r.id as string,
+  sessionId: r.session_id as string,
+  exerciseId: r.exercise_id as string,
+  position: Number(r.position),
+  reps: (r.reps as number) ?? null,
+  weight: (r.weight as number) ?? null,
+  unit: (r.weight_unit as string) ?? null,
+  durationS: (r.duration_s as number) ?? null,
+  completedAt: r.completed_at as string,
+  isPb: !!r.is_pb,
+});
+
+/** What "better" means for an exercise: heavier, more reps, or longer. */
+export function setScore(set: Pick<WorkoutSet, 'exerciseId' | 'reps' | 'weight' | 'unit' | 'durationS'>): number {
+  const kind = exerciseById(set.exerciseId)?.kind ?? 'strength';
+  if (kind === 'timed' || kind === 'cardio') return set.durationS ?? 0;
+  if (kind === 'strength' && set.weight) return set.unit === 'lb' ? set.weight * 0.45359237 : set.weight;
+  return set.reps ?? 0;
 }
 
 /** Units one log uses up: the logged amount, else one. */
@@ -78,6 +115,25 @@ export function createRepo(store: Store): Repo {
     }
     if (avg) for (const k of Object.keys(sums)) sums[k] = Math.round((sums[k] / n[k]) * 10) / 10;
     return sums;
+  }
+
+  /** Built-in exercises get a row the first time they're used (sets reference them). */
+  async function ensureExercises(ids: string[]) {
+    const have = new Set((await store.all<Row>('exercises')).map((e) => e.id));
+    for (const id of new Set(ids)) {
+      if (have.has(id)) continue;
+      const ex = exerciseById(id);
+      await store.insert('exercises', { id, name: id, kind: ex?.kind ?? 'strength', muscle_group: ex?.group ?? null, equipment: null, builtin: ex ? 1 : 0, updated_at: nowIso() });
+    }
+  }
+
+  async function summarize(rows: Row[]): Promise<SessionSummary[]> {
+    const sets = (await store.all<Row>('workout_sets')).map(toSet);
+    return rows.map(toSession).map((s) => ({
+      ...s,
+      sets: sets.filter((x) => x.sessionId === s.id).length,
+      pbs: sets.filter((x) => x.sessionId === s.id && x.isPb).length,
+    }));
   }
 
   const repo: Repo = {
@@ -195,6 +251,121 @@ export function createRepo(store: Store): Repo {
 
     doseLogs: (from, to) => logsBetween(startOfDay(from), startOfDay(addDays(to, 1))),
 
+    async listRoutines() {
+      const [routines, items] = await Promise.all([store.all<Row>('routines'), store.all<Row>('routine_items')]);
+      return routines
+        .map((r): Routine => ({
+          id: r.id as string,
+          name: r.name as string,
+          items: items.filter((i) => i.routine_id === r.id).sort((a, b) => Number(a.position) - Number(b.position))
+            .map((i) => JSON.parse(i.target as string) as PlanItem),
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+    },
+
+    async saveRoutine(routine) {
+      const now = nowIso();
+      const id = routine.id ?? newId();
+      if (routine.id) {
+        await store.update('routines', id, { name: routine.name, updated_at: now });
+        for (const i of await store.all<Row>('routine_items', { eq: { routine_id: id } })) {
+          await store.update('routine_items', i.id as string, { deleted_at: now, updated_at: now });
+        }
+      } else {
+        await store.insert('routines', { id, name: routine.name, starter_key: null, days: null, updated_at: now });
+      }
+      await ensureExercises(routine.items.map((i) => i.exerciseId));
+      for (const [position, item] of routine.items.entries()) {
+        await store.insert('routine_items', {
+          id: newId(), routine_id: id, exercise_id: item.exerciseId, position, target: JSON.stringify(item), superset_group: null, updated_at: now,
+        });
+      }
+      return id;
+    },
+
+    async deleteRoutine(id) {
+      const now = nowIso();
+      await store.update('routines', id, { deleted_at: now, updated_at: now });
+    },
+
+    async startSession(name, routineId, plan) {
+      const id = newId();
+      const now = nowIso();
+      await ensureExercises(plan.map((p) => p.exerciseId));
+      await store.insert('workout_sessions', {
+        id, routine_id: routineId, started_at: now, ended_at: null, status: 'active', name, plan: JSON.stringify(plan), updated_at: now,
+      });
+      return id;
+    },
+
+    async activeSession() {
+      const rows = await store.all<Row>('workout_sessions', { eq: { status: 'active' } });
+      const r = rows.sort((a, b) => String(b.started_at).localeCompare(String(a.started_at)))[0];
+      return r ? toSession(r) : null;
+    },
+
+    async getSession(id) {
+      const [r] = await store.all<Row>('workout_sessions', { eq: { id } });
+      return r ? toSession(r) : null;
+    },
+
+    async sessionSets(sessionId) {
+      return (await store.all<Row>('workout_sets', { eq: { session_id: sessionId } })).map(toSet).sort((a, b) => a.position - b.position);
+    },
+
+    async logSet(set) {
+      const all = (await store.all<Row>('workout_sets', { eq: { exercise_id: set.exerciseId } })).map(toSet);
+      const best = Math.max(0, ...all.map(setScore));
+      const isPb = all.length > 0 && setScore(set) > best;
+      const now = nowIso();
+      const row: WorkoutSet = { ...set, id: newId(), completedAt: now, isPb };
+      await ensureExercises([set.exerciseId]);
+      await store.insert('workout_sets', {
+        id: row.id, session_id: set.sessionId, exercise_id: set.exerciseId, position: set.position, reps: set.reps, weight: set.weight,
+        weight_unit: set.unit, rpe: null, duration_s: set.durationS, distance: null, distance_unit: null, is_warmup: 0,
+        completed_at: now, is_pb: isPb ? 1 : 0, updated_at: now,
+      });
+      return row;
+    },
+
+    async deleteSet(id) {
+      const now = nowIso();
+      await store.update('workout_sets', id, { deleted_at: now, updated_at: now });
+    },
+
+    async finishSession(id, discard = false) {
+      const now = nowIso();
+      await store.update('workout_sessions', id, discard ? { deleted_at: now, updated_at: now } : { status: 'done', ended_at: now, updated_at: now });
+    },
+
+    async recentSessions(limit) {
+      const rows = (await store.all<Row>('workout_sessions', { eq: { status: 'done' } }))
+        .sort((a, b) => String(b.started_at).localeCompare(String(a.started_at))).slice(0, limit);
+      return summarize(rows);
+    },
+
+    async sessionsBetween(from, to) {
+      const rows = await store.all<Row>('workout_sessions', {
+        eq: { status: 'done' }, range: { column: 'started_at', from: startOfDay(from).toISOString(), to: startOfDay(addDays(to, 1)).toISOString() },
+      });
+      return summarize(rows);
+    },
+
+    async lastSets(exerciseId, excludeSessionId) {
+      const sets = (await store.all<Row>('workout_sets', { eq: { exercise_id: exerciseId } })).map(toSet)
+        .filter((x) => x.sessionId !== excludeSessionId);
+      const last = sets.sort((a, b) => b.completedAt.localeCompare(a.completedAt))[0];
+      return last ? sets.filter((x) => x.sessionId === last.sessionId).sort((a, b) => a.position - b.position) : [];
+    },
+
+    async bestSets() {
+      const best: Record<string, WorkoutSet> = {};
+      for (const set of (await store.all<Row>('workout_sets')).map(toSet)) {
+        if (!best[set.exerciseId] || setScore(set) > setScore(best[set.exerciseId])) best[set.exerciseId] = set;
+      }
+      return best;
+    },
+
     subscribe(fn) {
       listeners.add(fn);
       return () => listeners.delete(fn);
@@ -249,7 +420,10 @@ export function createRepo(store: Store): Repo {
     },
   };
   // Every write notifies listeners (reminders re-plan, screens refresh).
-  const writes = ['addMedication', 'updateMedication', 'deleteMedication', 'refill', 'setDoseStatus', 'logPrn', 'addWater', 'logMood', 'addBodyMetric'] as const;
+  const writes = [
+    'addMedication', 'updateMedication', 'deleteMedication', 'refill', 'setDoseStatus', 'logPrn', 'addWater', 'logMood', 'addBodyMetric',
+    'saveRoutine', 'deleteRoutine', 'startSession', 'logSet', 'deleteSet', 'finishSession',
+  ] as const;
   for (const name of writes) {
     const fn = repo[name] as (...args: unknown[]) => Promise<unknown>;
     (repo as unknown as Record<string, unknown>)[name] = async (...args: unknown[]) => {

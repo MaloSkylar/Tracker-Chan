@@ -132,6 +132,12 @@ const migrations: string[] = [
     shown_at TEXT NOT NULL
   );
   `,
+  // 2: workout sessions remember their name and plan
+  `
+  ALTER TABLE workout_sessions ADD COLUMN name TEXT;
+  ALTER TABLE workout_sessions ADD COLUMN plan TEXT;
+  ALTER TABLE workout_sets ADD COLUMN is_pb INTEGER NOT NULL DEFAULT 0;
+  `,
 ];
 
 export async function migrate(db: SQLiteDatabase) {

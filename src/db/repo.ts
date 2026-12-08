@@ -1,5 +1,7 @@
 import { createContext, useContext } from 'react';
 
+import type { PlanItem } from '@/data/exercises';
+
 import type { DoseLog, DoseStatus, Medication, ScheduleConfig } from './types';
 
 export type MedInput = Pick<Medication, 'name' | 'dose_amount' | 'dose_unit' | 'form'> &
@@ -43,6 +45,33 @@ export interface PrnStatus { today: number; lastAt: string | null; nextAllowedAt
 
 export interface SupplyInfo { remaining: number; perDay: number; daysLeft: number | null; low: boolean }
 
+export interface Routine { id: string; name: string; items: PlanItem[] }
+
+export interface WorkoutSession {
+  id: string;
+  name: string;
+  routineId: string | null;
+  startedAt: string;
+  endedAt: string | null;
+  status: 'active' | 'done' | 'skipped';
+  plan: PlanItem[];
+}
+
+export interface WorkoutSet {
+  id: string;
+  sessionId: string;
+  exerciseId: string;
+  position: number;
+  reps: number | null;
+  weight: number | null;
+  unit: string | null;
+  durationS: number | null;
+  completedAt: string;
+  isPb: boolean;
+}
+
+export interface SessionSummary extends WorkoutSession { sets: number; pbs: number }
+
 /** Everything screens need from storage. One implementation (repoImpl.ts) over SQLite or browser storage. */
 export interface Repo {
   // Meds
@@ -76,6 +105,23 @@ export interface Repo {
   // Body
   addBodyMetric(metric: string, value: number, unit: string, at?: Date): Promise<void>;
   bodyMetrics(metric: string): Promise<{ value: number; unit: string; measured_at: string }[]>;
+
+  // Workouts
+  listRoutines(): Promise<Routine[]>;
+  saveRoutine(routine: Omit<Routine, 'id'> & { id?: string }): Promise<string>;
+  deleteRoutine(id: string): Promise<void>;
+  startSession(name: string, routineId: string | null, plan: PlanItem[]): Promise<string>;
+  activeSession(): Promise<WorkoutSession | null>;
+  getSession(id: string): Promise<WorkoutSession | null>;
+  sessionSets(sessionId: string): Promise<WorkoutSet[]>;
+  /** Saves a finished set and says whether it beat every earlier set of that exercise. */
+  logSet(set: Omit<WorkoutSet, 'id' | 'completedAt' | 'isPb'>): Promise<WorkoutSet>;
+  deleteSet(id: string): Promise<void>;
+  finishSession(id: string, discard?: boolean): Promise<void>;
+  recentSessions(limit: number): Promise<SessionSummary[]>;
+  sessionsBetween(from: Date, to: Date): Promise<SessionSummary[]>;
+  lastSets(exerciseId: string, excludeSessionId?: string): Promise<WorkoutSet[]>;
+  bestSets(): Promise<Record<string, WorkoutSet>>;
 
   /** Called after any write, so reminders and screens can refresh. Returns an unsubscribe function. */
   subscribe(fn: () => void): () => void;

@@ -49,6 +49,8 @@ function Shell() {
         <Stack.Screen name="memories" options={{ presentation: 'modal' }} />
         <Stack.Screen name="med/[id]" />
         <Stack.Screen name="history" />
+        <Stack.Screen name="workout/[id]" />
+        <Stack.Screen name="routine/[id]" />
       </Stack>
     </>
   );
