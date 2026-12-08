@@ -1,0 +1,163 @@
+{
+ "personality": "kuudere",
+ "version": 1,
+ "lines": [
+  {
+   "id": "kuudere.dose_due.0",
+   "event": "dose_due",
+   "text": "{med}. It's time."
+  },
+  {
+   "id": "kuudere.dose_due.1",
+   "event": "dose_due",
+   "text": "{name}. {med}, now. Please."
+  },
+  {
+   "id": "kuudere.dose_due.2",
+   "event": "dose_due",
+   "text": "It's time for your {med}."
+  },
+  {
+   "id": "kuudere.dose_taken.0",
+   "event": "dose_taken",
+   "text": "...Good."
+  },
+  {
+   "id": "kuudere.dose_taken.1",
+   "event": "dose_taken",
+   "text": "Logged. Thank you."
+  },
+  {
+   "id": "kuudere.dose_taken.2",
+   "event": "dose_taken",
+   "text": "Good. That's one less thing to worry about."
+  },
+  {
+   "id": "kuudere.dose_taken_late.0",
+   "event": "dose_taken_late",
+   "text": "Late. But taken. That's what matters."
+  },
+  {
+   "id": "kuudere.dose_missed_1.0",
+   "event": "dose_missed_1",
+   "text": "Your {med} is waiting."
+  },
+  {
+   "id": "kuudere.dose_missed_2.0",
+   "event": "dose_missed_2",
+   "text": "Your {med} is late. ...I'm still here."
+  },
+  {
+   "id": "kuudere.dose_missed_3.0",
+   "event": "dose_missed_3",
+   "text": "{name}. Please take it. ...I'd rather not worry."
+  },
+  {
+   "id": "kuudere.all_doses_done.0",
+   "event": "all_doses_done",
+   "text": "Every dose today. ...Well done."
+  },
+  {
+   "id": "kuudere.water_logged.0",
+   "event": "water_logged",
+   "text": "Water. Good."
+  },
+  {
+   "id": "kuudere.water_goal.0",
+   "event": "water_goal",
+   "text": "Hydration goal reached. ...Good."
+  },
+  {
+   "id": "kuudere.mood_low.0",
+   "event": "mood_low",
+   "text": "I'm here. You don't need to say anything."
+  },
+  {
+   "id": "kuudere.mood_low.1",
+   "event": "mood_low",
+   "text": "Rest if you need to. I'll stay."
+  },
+  {
+   "id": "kuudere.mood_neutral.0",
+   "event": "mood_neutral",
+   "text": "Noted. An ordinary day is fine."
+  },
+  {
+   "id": "kuudere.mood_high.0",
+   "event": "mood_high",
+   "text": "You seem happy. ...That's nice to see."
+  },
+  {
+   "id": "kuudere.workout_start.0",
+   "event": "workout_start",
+   "text": "Begin when ready. I'll keep count."
+  },
+  {
+   "id": "kuudere.set_done.0",
+   "event": "set_done",
+   "text": "Set complete."
+  },
+  {
+   "id": "kuudere.set_done.1",
+   "event": "set_done",
+   "text": "Good form."
+  },
+  {
+   "id": "kuudere.personal_best.0",
+   "event": "personal_best",
+   "text": "{weight} {unit}. A new record. ...I'll remember this one."
+  },
+  {
+   "id": "kuudere.workout_done.0",
+   "event": "workout_done",
+   "text": "Workout complete. You worked hard today."
+  },
+  {
+   "id": "kuudere.workout_skipped.0",
+   "event": "workout_skipped",
+   "text": "Understood. Tomorrow, then."
+  },
+  {
+   "id": "kuudere.streak_milestone.0",
+   "event": "streak_milestone",
+   "text": "{streak} days. ...You've done well."
+  },
+  {
+   "id": "kuudere.greeting_morning.0",
+   "event": "greeting_morning",
+   "text": "Good morning, {name}.",
+   "time": [
+    "early",
+    "morning"
+   ]
+  },
+  {
+   "id": "kuudere.greeting_night.0",
+   "event": "greeting_night",
+   "text": "It's late. Sleep, {name}. ...Goodnight.",
+   "time": [
+    "late"
+   ]
+  },
+  {
+   "id": "kuudere.return_after_gap.0",
+   "event": "return_after_gap",
+   "text": "You're back. ...I noticed you were gone."
+  },
+  {
+   "id": "kuudere.tap.0",
+   "event": "tap",
+   "text": "...Yes?"
+  },
+  {
+   "id": "kuudere.tap.1",
+   "event": "tap",
+   "text": "I'm here."
+  },
+  {
+   "id": "kuudere.tap.2",
+   "event": "tap",
+   "text": "...That tickles. Slightly."
+  }
+ ]
+}

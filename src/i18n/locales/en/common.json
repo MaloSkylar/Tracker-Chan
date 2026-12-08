@@ -1,0 +1,95 @@
+{
+  "tabs": {
+    "home": "Home",
+    "meds": "Meds",
+    "workouts": "Workouts",
+    "progress": "Progress",
+    "settings": "Settings"
+  },
+  "home": {
+    "streak": "{{count}} DAY STREAK",
+    "bond": "BOND",
+    "bondLevel": "Lv {{level}}",
+    "todaysMissions": "TODAY'S MISSIONS",
+    "doneCount": "{{done}} / {{total}}",
+    "take": "Take",
+    "log": "Log",
+    "start": "Start",
+    "addWater": "+1",
+    "waterTitle": "Water · {{current}} of {{goal}}",
+    "moodTitle": "Mood check-in",
+    "moodSub": "How are you feeling?",
+    "takenAt": "Taken {{time}}",
+    "empty": "Nothing scheduled yet. Add a med or a routine to get started."
+  },
+  "meds": {
+    "title": "MEDS",
+    "add": "Add medication",
+    "none": "No medications yet.",
+    "critical": "Critical",
+    "at": "{{time}}",
+    "taken": "Taken",
+    "due": "Due"
+  },
+  "workouts": {
+    "title": "WORKOUTS",
+    "starter": "Starter routines",
+    "custom": "Your routines",
+    "comingSoon": "Workout logging arrives in the next milestone. Starter routines are listed below.",
+    "days": "{{count}} days / week"
+  },
+  "progress": {
+    "title": "PROGRESS",
+    "adherence": "Meds on time",
+    "streak": "Streak",
+    "workouts": "Workouts",
+    "comingSoon": "Charts arrive with workout logging. Today so far:",
+    "dosesToday": "Doses taken today",
+    "waterToday": "Water today"
+  },
+  "settings": {
+    "title": "SETTINGS",
+    "personality": "Personality",
+    "intensity": "Tsundere intensity",
+    "full": "Full",
+    "mild": "Mild",
+    "characterName": "Character name",
+    "theme": "Theme",
+    "premium": "Premium",
+    "language": "Language",
+    "yourName": "Your name",
+    "locked": "Premium",
+    "preview": "Preview line"
+  },
+  "personalities": {
+    "tsundere": "Tsundere",
+    "kuudere": "Kuudere",
+    "deredere": "Deredere"
+  },
+  "themes": {
+    "midnight": "Midnight",
+    "daylight": "Daylight",
+    "sakura": "Sakura",
+    "neon": "Neon",
+    "ocean": "Ocean"
+  },
+  "notifications": {
+    "take": "Take",
+    "snooze": "Snooze 10 min",
+    "channel": "Medication reminders",
+    "criticalChannel": "Critical medication reminders"
+  },
+  "starterRoutines": {
+    "fullBody": "Full body basics",
+    "bodyweight": "Bodyweight at home",
+    "upperLower": "Upper / lower split",
+    "ppl": "Push / pull / legs",
+    "run5k": "Couch to 5K style run plan",
+    "walkStretch": "Daily walk and stretch"
+  },
+  "levels": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "any": "Any level"
+  }
+}

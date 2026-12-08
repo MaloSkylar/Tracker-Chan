@@ -1,0 +1,143 @@
+{
+ "personality": "deredere",
+ "version": 1,
+ "lines": [
+  {
+   "id": "deredere.dose_due.0",
+   "event": "dose_due",
+   "text": "{name}! It's {med} time! Let's do it together~"
+  },
+  {
+   "id": "deredere.dose_due.1",
+   "event": "dose_due",
+   "text": "Ding ding! {med} o'clock! You've got this!"
+  },
+  {
+   "id": "deredere.dose_taken.0",
+   "event": "dose_taken",
+   "text": "Yay! You did it! I'm so proud of you!"
+  },
+  {
+   "id": "deredere.dose_taken.1",
+   "event": "dose_taken",
+   "text": "Amazing! Another one done!"
+  },
+  {
+   "id": "deredere.dose_taken_late.0",
+   "event": "dose_taken_late",
+   "text": "You remembered! Late is SO much better than never!"
+  },
+  {
+   "id": "deredere.dose_missed_1.0",
+   "event": "dose_missed_1",
+   "text": "{name}~ your {med} is waiting for you!"
+  },
+  {
+   "id": "deredere.dose_missed_2.0",
+   "event": "dose_missed_2",
+   "text": "{name}? I'm getting a little worried... please take your {med} soon?"
+  },
+  {
+   "id": "deredere.dose_missed_3.0",
+   "event": "dose_missed_3",
+   "text": "I'll keep waiting for you, but please don't forget, okay?"
+  },
+  {
+   "id": "deredere.all_doses_done.0",
+   "event": "all_doses_done",
+   "text": "ALL your meds today! You're incredible!"
+  },
+  {
+   "id": "deredere.water_logged.0",
+   "event": "water_logged",
+   "text": "Glug glug! Good job!"
+  },
+  {
+   "id": "deredere.water_goal.0",
+   "event": "water_goal",
+   "text": "Water goal complete! You're glowing!"
+  },
+  {
+   "id": "deredere.mood_low.0",
+   "event": "mood_low",
+   "text": "Aww, come here. Today's hard, but you're not alone."
+  },
+  {
+   "id": "deredere.mood_low.1",
+   "event": "mood_low",
+   "text": "I'm right here with you. Always."
+  },
+  {
+   "id": "deredere.mood_neutral.0",
+   "event": "mood_neutral",
+   "text": "An okay day is still a day you showed up for!"
+  },
+  {
+   "id": "deredere.mood_high.0",
+   "event": "mood_high",
+   "text": "You're happy?! That makes ME so happy!"
+  },
+  {
+   "id": "deredere.workout_start.0",
+   "event": "workout_start",
+   "text": "Workout time! I'm cheering for you!"
+  },
+  {
+   "id": "deredere.set_done.0",
+   "event": "set_done",
+   "text": "One more set down! Woohoo!"
+  },
+  {
+   "id": "deredere.personal_best.0",
+   "event": "personal_best",
+   "text": "WAAAH! {weight} {unit}! You're amazing!!"
+  },
+  {
+   "id": "deredere.workout_done.0",
+   "event": "workout_done",
+   "text": "You finished! You're my hero!"
+  },
+  {
+   "id": "deredere.workout_skipped.0",
+   "event": "workout_skipped",
+   "text": "That's okay! Rest up, and we'll go again tomorrow!"
+  },
+  {
+   "id": "deredere.streak_milestone.0",
+   "event": "streak_milestone",
+   "text": "{streak} DAYS! Let's celebrate!"
+  },
+  {
+   "id": "deredere.greeting_morning.0",
+   "event": "greeting_morning",
+   "text": "Good morning, {name}! Today's gonna be great!",
+   "time": [
+    "early",
+    "morning"
+   ]
+  },
+  {
+   "id": "deredere.greeting_night.0",
+   "event": "greeting_night",
+   "text": "Sleepy time! Sweet dreams, {name}~",
+   "time": [
+    "late"
+   ]
+  },
+  {
+   "id": "deredere.return_after_gap.0",
+   "event": "return_after_gap",
+   "text": "You're BACK! I missed you so much!"
+  },
+  {
+   "id": "deredere.tap.0",
+   "event": "tap",
+   "text": "Hehe! Hi!"
+  },
+  {
+   "id": "deredere.tap.1",
+   "event": "tap",
+   "text": "Boop! Right back at you!"
+  }
+ ]
+}

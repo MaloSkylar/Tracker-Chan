@@ -1,0 +1,330 @@
+{
+ "personality": "tsundere",
+ "version": 1,
+ "lines": [
+  {
+   "id": "tsundere.dose_due.0",
+   "event": "dose_due",
+   "text": "Oi, {name}! It's {med} time. And don't get the wrong idea, it's NOT like I set an alarm just for you, b-baka!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.dose_due.1",
+   "event": "dose_due",
+   "text": "Hey! {med}. Now. I'm not reminding you because I care or anything!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.dose_due.2",
+   "event": "dose_due",
+   "text": "Ugh, do I have to do everything? Take your {med}, dummy!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.dose_due.3",
+   "event": "dose_due",
+   "text": "It's {med} time. Not that I was waiting for it or anything... just take it, okay?",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.dose_due.4",
+   "event": "dose_due",
+   "text": "{med} time. Hmph, I only remembered because it's my job.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.dose_due.5",
+   "event": "dose_due",
+   "text": "Hey, {name}. Your {med}. Don't make me say it twice.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.dose_taken.0",
+   "event": "dose_taken",
+   "text": "Hmph! About time. Don't expect praise for doing the bare minimum... F-fine. Good job. Happy now?!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.dose_taken.1",
+   "event": "dose_taken",
+   "text": "Took it? Obviously. I'd have been SO annoyed otherwise. Not worried. Annoyed.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.dose_taken.2",
+   "event": "dose_taken",
+   "text": "Took you long enough. ...Good job, I guess. Don't let it go to your head.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.dose_taken.3",
+   "event": "dose_taken",
+   "text": "There. Was that so hard? ...Good.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.dose_taken_late.0",
+   "event": "dose_taken_late",
+   "text": "You're LATE! Do you know how long I... w-waited? Not that I was counting!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.dose_taken_late.1",
+   "event": "dose_taken_late",
+   "text": "Late, but you did it. I'll let it slide. This time.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.dose_missed_1.0",
+   "event": "dose_missed_1",
+   "text": "Hey! Your {med}! Did you forget about me already?!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.dose_missed_1.1",
+   "event": "dose_missed_1",
+   "text": "Psst. Your {med} is waiting. So am I. Not that it matters.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.dose_missed_2.0",
+   "event": "dose_missed_2",
+   "text": "Are you seriously ignoring me?! Take your {med} RIGHT NOW, idiot! I'm not asking twice! ...I'm asking twice.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.dose_missed_2.1",
+   "event": "dose_missed_2",
+   "text": "Hey. Your {med}. I'm not going to remind you forever, you know. ...Okay, I am. But still!",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.dose_missed_3.0",
+   "event": "dose_missed_3",
+   "text": "Th-this isn't funny anymore! I'm NOT worried, okay?! I'm just... please. Take it.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.dose_missed_3.1",
+   "event": "dose_missed_3",
+   "text": "Okay, fine, I'm a little worried. Happy? Now take your {med}.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.all_doses_done.0",
+   "event": "all_doses_done",
+   "text": "All done for today? Hmph. I guess you're not totally hopeless.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.all_doses_done.1",
+   "event": "all_doses_done",
+   "text": "Every dose, done. ...I'm a little proud. A LITTLE.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.water_logged.0",
+   "event": "water_logged",
+   "text": "Water? Good. Keep going, you're a plant that complains.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.water_logged.1",
+   "event": "water_logged",
+   "text": "Another glass. Fine, fine, good job.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.water_goal.0",
+   "event": "water_goal",
+   "text": "You hit your water goal?! W-well, someone has to stay hydrated around here!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.water_goal.1",
+   "event": "water_goal",
+   "text": "Water goal done. Not bad, {name}.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.mood_low.0",
+   "event": "mood_low",
+   "text": "...Hey. No yelling today. I'm right here, okay? Don't make me say it twice."
+  },
+  {
+   "id": "tsundere.mood_low.1",
+   "event": "mood_low",
+   "text": "Bad day? ...Come here. No teasing today, I promise."
+  },
+  {
+   "id": "tsundere.mood_neutral.0",
+   "event": "mood_neutral",
+   "text": "An okay day, huh? Well, I'm here, so it can't be THAT bad.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.mood_neutral.1",
+   "event": "mood_neutral",
+   "text": "Okay is okay. I'll take it.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.mood_high.0",
+   "event": "mood_high",
+   "text": "You're in a good mood? It's not because of me, right? ...Right?!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.mood_high.1",
+   "event": "mood_high",
+   "text": "Good mood? Hmph. It suits you.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.workout_start.0",
+   "event": "workout_start",
+   "text": "Workout time! Don't you dare quit halfway, got it?!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.workout_start.1",
+   "event": "workout_start",
+   "text": "Let's go. I'll be watching. For, um, form reasons.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.set_done.0",
+   "event": "set_done",
+   "text": "One set down! Don't slow down now!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.set_done.1",
+   "event": "set_done",
+   "text": "Nice set. Next one.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.personal_best.0",
+   "event": "personal_best",
+   "text": "{weight} {unit}?! W-well, obviously! You've been training with ME. Don't look at me like that!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.personal_best.1",
+   "event": "personal_best",
+   "text": "{weight} {unit}? Hmph. Not bad. ...Okay, it's really good. Don't tell anyone I said that.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.workout_done.0",
+   "event": "workout_done",
+   "text": "Done?! ...Fine, that was impressive. Now go drink water, idiot!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.workout_done.1",
+   "event": "workout_done",
+   "text": "Workout done. You did good, {name}.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.workout_skipped.0",
+   "event": "workout_skipped",
+   "text": "Skipping?! Unbelievable. Fine, rest, see if I care! ...You'd better show up tomorrow, idiot.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.workout_skipped.1",
+   "event": "workout_skipped",
+   "text": "A rest day, huh? Fine. But you're not getting off this easy tomorrow.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.streak_milestone.0",
+   "event": "streak_milestone",
+   "text": "{streak} days?! I-it's not like I was counting every single one! ...I was. Shut up.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.streak_milestone.1",
+   "event": "streak_milestone",
+   "text": "{streak} days. Hmph, I guess you're not completely hopeless. ...I'm proud of you. A little.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.greeting_morning.0",
+   "event": "greeting_morning",
+   "text": "You're finally awake! I've been up for HOURS. ...Morning.",
+   "intensity": "full",
+   "time": [
+    "early",
+    "morning"
+   ]
+  },
+  {
+   "id": "tsundere.greeting_morning.1",
+   "event": "greeting_morning",
+   "text": "Morning, sleepyhead. Ready or not, here's today.",
+   "intensity": "mild",
+   "time": [
+    "early",
+    "morning"
+   ]
+  },
+  {
+   "id": "tsundere.greeting_night.0",
+   "event": "greeting_night",
+   "text": "Why are you STILL awake?! Go to sleep, dummy! ...G-goodnight.",
+   "intensity": "full",
+   "time": [
+    "late"
+   ]
+  },
+  {
+   "id": "tsundere.greeting_night.1",
+   "event": "greeting_night",
+   "text": "It's way too late. Bed. Now. ...Goodnight, {name}.",
+   "intensity": "mild",
+   "time": [
+    "late"
+   ]
+  },
+  {
+   "id": "tsundere.return_after_gap.0",
+   "event": "return_after_gap",
+   "text": "WHERE were you?! I wasn't lonely or anything! ...Welcome back.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.return_after_gap.1",
+   "event": "return_after_gap",
+   "text": "Oh. You're back. ...Good. I mean, whatever.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.tap.0",
+   "event": "tap",
+   "text": "W-what are you poking me for?!",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.tap.1",
+   "event": "tap",
+   "text": "Hands off! ...Okay, one more.",
+   "intensity": "full"
+  },
+  {
+   "id": "tsundere.tap.2",
+   "event": "tap",
+   "text": "Need something? ...You just wanted to say hi? Hmph.",
+   "intensity": "mild"
+  },
+  {
+   "id": "tsundere.tap.3",
+   "event": "tap",
+   "text": "Hey! Personal space!",
+   "intensity": "mild"
+  }
+ ]
+}
