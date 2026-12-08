@@ -1,5 +1,4 @@
 import { useFocusEffect } from 'expo-router';
-import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -7,8 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Character, type Expression } from '@/characters/Character';
 import { Card, Icon, icons, SlantButton, SpeechBubble, Txt } from '@/components/ui';
-import { logDoseTaken, todaysDoses, type TodayDose } from '@/db/meds';
-import { addWater, waterTodayMl } from '@/db/water';
+import { useRepo, type TodayDose } from '@/db/repo';
+import { useLayout } from '@/components/useLayout';
 import { useLine } from '@/personality/useLine';
 import type { PersonalityEvent } from '@/personality/types';
 import { useSettings } from '@/state/settings';
@@ -21,11 +20,12 @@ function formatTime(hhmm: string) {
 }
 
 export default function HomeScreen() {
-  const db = useSQLiteContext();
+  const repo = useRepo();
   const { t } = useTranslation();
   const { settings, theme } = useSettings();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
+  const { isDesktop } = useLayout();
 
   const [doses, setDoses] = useState<TodayDose[]>([]);
   const [waterMl, setWaterMl] = useState(0);
@@ -34,9 +34,9 @@ export default function HomeScreen() {
   );
 
   const refresh = useCallback(async () => {
-    setDoses(await todaysDoses(db));
-    setWaterMl(await waterTodayMl(db));
-  }, [db]);
+    setDoses(await repo.todaysDoses());
+    setWaterMl(await repo.waterTodayMl());
+  }, [repo]);
 
   useFocusEffect(useCallback(() => { void refresh(); }, [refresh]));
 
@@ -52,33 +52,38 @@ export default function HomeScreen() {
   const name = settings.characterNames[settings.personality];
 
   async function take(d: TodayDose) {
-    await logDoseTaken(db, d.medication.id, d.scheduledFor);
+    await repo.logDoseTaken(d.medication.id, d.scheduledFor);
     await refresh();
     const remaining = doses.filter((x) => !x.takenAt && x !== d).length;
     say(remaining === 0 ? 'all_doses_done' : 'dose_taken', 'happy');
   }
 
   async function drink() {
-    await addWater(db, settings.glassMl);
+    await repo.addWater(settings.glassMl);
     const after = waterMl + settings.glassMl;
     setWaterMl(after);
     say(after >= settings.waterGoalMl && waterMl < settings.waterGoalMl ? 'water_goal' : 'water_logged', 'happy');
   }
 
-  return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={{ paddingBottom: 120 }}>
-      <View style={{ height: 390 + insets.top }}>
-        <View style={[styles.panel, { backgroundColor: c.panel, height: 330 + insets.top }]} />
-        <View style={[styles.stripe, { backgroundColor: c.accent, top: 40 + insets.top }]} />
+  const top = isDesktop ? 0 : insets.top;
+  const heroH = isDesktop ? 640 : 390 + insets.top;
+  const charSize = isDesktop ? 440 : 300;
+  const nameTop = isDesktop ? 440 : insets.top + 214;
+
+  const hero = (
+    <>
+      <View style={{ height: heroH }}>
+        <View style={[styles.panel, { backgroundColor: c.panel, height: heroH - 60 }]} />
+        <View style={[styles.stripe, { backgroundColor: c.accent, top: 40 + top }]} />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={name}
           onPress={() => say('tap', 'flustered')}
-          style={{ position: 'absolute', right: 6, top: insets.top + 18 }}>
-          <Character personality={settings.personality} expression={event.expression} size={300} />
+          style={{ position: 'absolute', right: 6, top: top + 18 }}>
+          <Character personality={settings.personality} expression={event.expression} size={charSize} />
         </Pressable>
 
-        <View style={{ position: 'absolute', left: 20, top: insets.top + 16, gap: 8 }}>
+        <View style={{ position: 'absolute', left: 20, top: top + 16, gap: 8 }}>
           <Txt weight="bold" muted style={{ fontSize: 13, letterSpacing: 1 }}>
             {new Date().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase()}
           </Txt>
@@ -95,18 +100,22 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <View style={[styles.nameplate, { top: insets.top + 214 }]}>
+        <View style={[styles.nameplate, { top: nameTop }]}>
           <Txt weight="heavy" style={{ color: '#12132A', fontSize: 22, letterSpacing: 2 }}>{name.toUpperCase()}</Txt>
         </View>
         <SpeechBubble text={line} style={{ position: 'absolute', left: 16, right: 20, bottom: 0 }} />
       </View>
+    </>
+  );
 
-      <View style={styles.sectionHead}>
+  const missions = (
+    <>
+      <View style={[styles.sectionHead, isDesktop && { paddingHorizontal: 0, paddingTop: 0 }]}>
         <Txt weight="heavy" style={{ fontSize: 20, letterSpacing: 1 }}>{t('home.todaysMissions')}</Txt>
         <Txt weight="bold" muted>{t('home.doneCount', { done, total })}</Txt>
       </View>
 
-      <View style={{ paddingHorizontal: 20, gap: 6 }}>
+      <View style={{ paddingHorizontal: isDesktop ? 0 : 20, gap: 6 }}>
         {doses.map((d) => {
           const taken = !!d.takenAt;
           const title = `${d.medication.name}${d.medication.dose_amount ? `, ${d.medication.dose_amount} ${d.medication.dose_unit ?? ''}` : ''}`;
@@ -146,6 +155,23 @@ export default function HomeScreen() {
           <SlantButton label={t('home.log')} variant="quiet" onPress={() => say('mood_high', 'happy')} />
         </Card>
       </View>
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <ScrollView style={{ flex: 1, backgroundColor: c.background }}
+        contentContainerStyle={{ flexDirection: 'row', gap: 40, padding: 40, width: '100%', maxWidth: 1240, alignSelf: 'center' }}>
+        <View style={{ width: 480, overflow: 'hidden' }}>{hero}</View>
+        <View style={{ flex: 1, paddingTop: 8 }}>{missions}</View>
+      </ScrollView>
+    );
+  }
+
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={{ paddingBottom: 120 }}>
+      {hero}
+      {missions}
     </ScrollView>
   );
 }

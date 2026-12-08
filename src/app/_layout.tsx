@@ -6,25 +6,18 @@ import {
 } from '@expo-google-fonts/m-plus-rounded-1c';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { SQLiteProvider, type SQLiteDatabase } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import '@/i18n';
-import { migrate } from '@/db/migrations';
-import { seedDevData } from '@/db/seed';
+import { DataProvider } from '@/db/DataProvider';
 import { setupNotifications } from '@/services/notifications';
 import { initSentry, Sentry } from '@/services/sentry';
 import { SettingsProvider, useSettings } from '@/state/settings';
 
 initSentry();
 SplashScreen.preventAutoHideAsync();
-
-async function onInit(db: SQLiteDatabase) {
-  await migrate(db);
-  if (__DEV__) await seedDevData(db);
-}
 
 function Shell() {
   const { theme, ready } = useSettings();
@@ -57,11 +50,11 @@ function Shell() {
 
 function RootLayout() {
   return (
-    <SQLiteProvider databaseName="trackerchan.db" onInit={onInit}>
+    <DataProvider>
       <SettingsProvider>
         <Shell />
       </SettingsProvider>
-    </SQLiteProvider>
+    </DataProvider>
   );
 }
 

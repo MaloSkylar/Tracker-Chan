@@ -1,26 +1,24 @@
 import { useFocusEffect } from 'expo-router';
-import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { Card, Txt } from '@/components/ui';
-import { todaysDoses } from '@/db/meds';
-import { waterTodayMl } from '@/db/water';
+import { useRepo } from '@/db/repo';
 import { useTheme } from '@/state/settings';
 
 export default function ProgressScreen() {
-  const db = useSQLiteContext();
+  const repo = useRepo();
   const { t } = useTranslation();
   const c = useTheme().colors;
   const [stats, setStats] = useState({ taken: 0, total: 0, water: 0 });
   useFocusEffect(useCallback(() => {
     void (async () => {
-      const doses = await todaysDoses(db);
-      setStats({ taken: doses.filter((d) => d.takenAt).length, total: doses.length, water: await waterTodayMl(db) });
+      const doses = await repo.todaysDoses();
+      setStats({ taken: doses.filter((d) => d.takenAt).length, total: doses.length, water: await repo.waterTodayMl() });
     })();
-  }, [db]));
+  }, [repo]));
 
   return (
     <Screen title={t('progress.title')}>

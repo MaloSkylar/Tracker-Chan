@@ -8,7 +8,7 @@ export const CATEGORY_DOSE = 'dose';
 export const ACTION_TAKE = 'take';
 export const ACTION_SNOOZE = 'snooze10';
 
-Notifications.setNotificationHandler({
+if (Platform.OS !== 'web') Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowBanner: true,
     shouldShowList: true,
@@ -18,6 +18,7 @@ Notifications.setNotificationHandler({
 });
 
 export async function setupNotifications(labels: { take: string; snooze: string; channel: string; criticalChannel: string }) {
+  if (Platform.OS === 'web') return; // reminders are a phone feature
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL_MEDS, {
       name: labels.channel,

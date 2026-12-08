@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/react-native';
+import { Platform } from 'react-native';
 
 const dsn = process.env.EXPO_PUBLIC_SENTRY_DSN;
 
@@ -16,7 +17,7 @@ function scrub(value: unknown): unknown {
 }
 
 export function initSentry() {
-  if (!dsn) return;
+  if (!dsn || Platform.OS === 'web') return; // web gets its own Sentry SDK later if needed
   Sentry.init({
     dsn,
     sendDefaultPii: false,

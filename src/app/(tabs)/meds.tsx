@@ -1,20 +1,19 @@
 import { useFocusEffect } from 'expo-router';
-import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { Card, Icon, icons, SlantButton, Txt } from '@/components/ui';
-import { todaysDoses, type TodayDose } from '@/db/meds';
+import { useRepo, type TodayDose } from '@/db/repo';
 import { useTheme } from '@/state/settings';
 
 export default function MedsScreen() {
-  const db = useSQLiteContext();
+  const repo = useRepo();
   const { t } = useTranslation();
   const c = useTheme().colors;
   const [doses, setDoses] = useState<TodayDose[]>([]);
-  useFocusEffect(useCallback(() => { void todaysDoses(db).then(setDoses); }, [db]));
+  useFocusEffect(useCallback(() => { void repo.todaysDoses().then(setDoses); }, [repo]));
 
   return (
     <Screen title={t('meds.title')}>

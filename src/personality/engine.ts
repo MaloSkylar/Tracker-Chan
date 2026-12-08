@@ -42,7 +42,9 @@ export function pickLine(
   random: () => number = Math.random,
 ): BankLine | undefined {
   const tod = timeOfDay(ctx.now ?? new Date());
-  const pool = bank.lines.filter((l) => matches(l, ctx, tod));
+  let pool = bank.lines.filter((l) => matches(l, ctx, tod));
+  // Nothing fits this time of day: fall back to the event's lines from any time rather than going silent.
+  if (pool.length === 0) pool = bank.lines.filter((l) => matches({ ...l, time: undefined }, ctx, tod));
   if (pool.length === 0) return undefined;
 
   const best = Math.max(...pool.map(specificity));
