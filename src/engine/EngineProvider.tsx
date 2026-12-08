@@ -100,8 +100,9 @@ export function EngineProvider({ children }: { children: ReactNode }) {
   );
 
   // Opening the app (or switching to her) starts a session.
+  // Waits for setup to finish, so her first hello uses the name and character just chosen.
   useEffect(() => {
-    if (!settingsReady) return;
+    if (!settingsReady || !settings.onboarded) return;
     let cancelled = false;
     void (async () => {
       const raw = await AsyncStorage.getItem(storageKey(personality)).catch(() => null);
@@ -123,7 +124,7 @@ export function EngineProvider({ children }: { children: ReactNode }) {
     };
     // run changes with names and intensity; only a new character or first load opens a session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [personality, settingsReady]);
+  }, [personality, settingsReady, settings.onboarded]);
 
   const value = useMemo<EngineCtx | null>(() => {
     if (!snap) return null;

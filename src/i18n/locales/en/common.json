@@ -245,7 +245,17 @@
     "petNameNone": "Just my name",
     "petNameCustom": "Or type your own",
     "openMemories": "Open memory book",
-    "devXp": "Dev: +300 bond XP"
+    "devXp": "Dev: +300 bond XP",
+    "units": "Units and workouts",
+    "weightUnit": "Weight unit",
+    "restTimer": "Rest timer",
+    "seconds": "{{count}} s",
+    "privacy": "Privacy",
+    "appLock": "App lock",
+    "appLockSub": "Face ID or your passcode. Locks after 1 minute away, hides the app in the app switcher, and keeps reminder text generic on the lock screen.",
+    "appLockNone": "Set a passcode on your phone first, then you can lock the app.",
+    "appLockWeb": "App lock works in the phone app.",
+    "rerunSetup": "Run setup again"
   },
   "personalities": {
     "tsundere": "Tsundere",
@@ -437,5 +447,60 @@
     "sets_other": "{{count}} sets",
     "noData": "Nothing logged in this range.",
     "footer": "Self-reported in Tracker-chan. Generated {{date}}."
+  },
+  "lock": {
+    "locked": "LOCKED",
+    "prompt": "Unlock Tracker-chan",
+    "usePasscode": "Use passcode",
+    "faceId": "Unlock with Face ID",
+    "fingerprint": "Unlock with fingerprint",
+    "unlock": "Unlock",
+    "failed": "That didn't work. Try again?",
+    "line": {
+      "tsundere": "I'm guarding your stuff. Nobody gets in but you. Prove it!",
+      "kuudere": "Locked. Verify it's you, {{name}}.",
+      "deredere": "I kept everything safe while you were gone! Just show me it's you~"
+    }
+  },
+  "onboarding": {
+    "step": "STEP {{n}} OF {{total}}",
+    "next": "Continue",
+    "back": "Back",
+    "skip": "Skip for now",
+    "start": "Let's go",
+    "welcomeTitle": "Meds, water and workouts, with someone in your corner.",
+    "welcomeSub": "Pick a companion who reminds you, cheers you on and remembers how you're doing. Everything stays on this phone.",
+    "whoTitle": "Who's keeping you on track?",
+    "whoSub": "You can switch anytime in Settings.",
+    "intensity": "Intensity",
+    "namePrompt": "What should she call you?",
+    "namePlaceholder": "Your name",
+    "intro": {
+      "tsundere": "Me? Fine. I'll keep you on track. Not because I want to! Someone has to. ...What's your name, anyway?",
+      "kuudere": "I'll handle your reminders. Efficiently. What should I call you?",
+      "deredere": "Yay, you picked me! I'm going to take such good care of you! What's your name?"
+    },
+    "medTitle": "Add your first med",
+    "medSub": "Times, doses, pill counts and refills. You can add more later from the Meds tab.",
+    "addMed": "Add a med",
+    "addAnother": "Add another",
+    "medsAdded_one": "{{count}} med added",
+    "medsAdded_other": "{{count}} meds added",
+    "dailyTitle": "Water and reminders",
+    "waterGoal": "Daily water goal",
+    "glasses": "{{count}} glasses ({{ml}} ml)",
+    "remindersTitle": "Reminders",
+    "remindersSub": "She can only nudge you if notifications are on.",
+    "allowReminders": "Turn on reminders",
+    "remindersOn": "Reminders are on",
+    "remindersOff": "Notifications are off. You can turn them on in your phone's settings.",
+    "accountTitle": "Back up and sync",
+    "accountSub": "Accounts for backup and syncing between devices are coming. For now everything stays private on this phone, and nothing is sent anywhere.",
+    "accountLater": "You can sign up later in Settings when it's ready.",
+    "done": {
+      "tsundere": "Okay, {{name}}. Don't make me regret this.",
+      "kuudere": "Setup complete, {{name}}. I'll take it from here.",
+      "deredere": "All set, {{name}}! This is going to be so fun!"
+    }
   }
 }

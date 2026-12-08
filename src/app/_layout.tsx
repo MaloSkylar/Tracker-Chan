@@ -11,6 +11,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import '@/i18n';
+import { AppLockGate } from '@/components/AppLockGate';
 import { DataProvider } from '@/db/DataProvider';
 import { EngineProvider } from '@/engine/EngineProvider';
 import { setupNotifications } from '@/services/notifications';
@@ -22,7 +23,7 @@ initSentry();
 SplashScreen.preventAutoHideAsync();
 
 function Shell() {
-  const { theme, ready } = useSettings();
+  const { settings, theme, ready } = useSettings();
   const { t } = useTranslation();
   const [fontsLoaded] = useFonts({ MPLUSRounded1c_500Medium, MPLUSRounded1c_700Bold, MPLUSRounded1c_800ExtraBold });
 
@@ -45,14 +46,21 @@ function Shell() {
       <StatusBar style={theme.dark ? 'light' : 'dark'} />
       <ReminderSync />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.background } }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="memories" options={{ presentation: 'modal' }} />
+        <Stack.Protected guard={settings.onboarded}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="memories" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="history" />
+          <Stack.Screen name="workout/[id]" />
+          <Stack.Screen name="routine/[id]" />
+          <Stack.Screen name="export" />
+        </Stack.Protected>
+        <Stack.Protected guard={!settings.onboarded}>
+          <Stack.Screen name="welcome" />
+        </Stack.Protected>
+        {/* Reachable from setup too, for adding the first med. */}
         <Stack.Screen name="med/[id]" />
-        <Stack.Screen name="history" />
-        <Stack.Screen name="workout/[id]" />
-        <Stack.Screen name="routine/[id]" />
-        <Stack.Screen name="export" />
       </Stack>
+      <AppLockGate />
     </>
   );
 }

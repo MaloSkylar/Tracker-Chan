@@ -39,7 +39,13 @@
       "expo-localization",
       "expo-secure-store",
       "@sentry/react-native",
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Tracker-chan uses Face ID to keep your meds and health notes private."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

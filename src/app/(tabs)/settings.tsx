@@ -5,6 +5,8 @@ import { Pressable, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { Character } from '@/characters/Character';
+import { Chips, Panel, Stepper } from '@/components/form';
+import { LockToggle } from '@/components/LockToggle';
 import { Screen } from '@/components/Screen';
 import { Card, Icon, icons, SlantButton, SpeechBubble, Txt } from '@/components/ui';
 import { getContent } from '@/content';
@@ -133,6 +135,20 @@ export default function SettingsScreen() {
           </Pressable>
         );
       })}
+
+      <Txt weight="heavy" style={{ marginTop: 6 }}>{t('settings.units')}</Txt>
+      <Panel>
+        <Chips label={t('settings.weightUnit')} value={settings.weightUnit} onChange={(v) => update({ weightUnit: v })}
+          options={[{ value: 'lb', label: 'lb' }, { value: 'kg', label: 'kg' }]} />
+        <Stepper label={t('settings.restTimer')} value={settings.restSeconds} min={15} max={600} step={15}
+          onChange={(v) => update({ restSeconds: v })} format={(v) => t('settings.seconds', { count: v })} />
+      </Panel>
+
+      <Txt weight="heavy" style={{ marginTop: 6 }}>{t('settings.privacy')}</Txt>
+      <Panel>
+        <LockToggle />
+      </Panel>
+      {__DEV__ ? <SlantButton label={t('settings.rerunSetup')} variant="quiet" onPress={() => update({ onboarded: false })} /> : null}
     </Screen>
   );
 }
