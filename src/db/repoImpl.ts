@@ -419,17 +419,22 @@ export function createRepo(store: Store): Repo {
       return rows.sort((a, b) => a.measured_at.localeCompare(b.measured_at));
     },
   };
-  // Every write notifies listeners (reminders re-plan, screens refresh).
+  // Writes run one at a time, so a double tap (or a reminder's Take racing the Home button)
+  // can't log a dose twice or take two pills off the count. Every write then notifies listeners.
+  let queue: Promise<unknown> = Promise.resolve();
   const writes = [
     'addMedication', 'updateMedication', 'deleteMedication', 'refill', 'setDoseStatus', 'logPrn', 'addWater', 'logMood', 'addBodyMetric',
     'saveRoutine', 'deleteRoutine', 'startSession', 'logSet', 'deleteSet', 'finishSession',
   ] as const;
   for (const name of writes) {
     const fn = repo[name] as (...args: unknown[]) => Promise<unknown>;
-    (repo as unknown as Record<string, unknown>)[name] = async (...args: unknown[]) => {
-      const result = await fn(...args);
-      emit();
-      return result;
+    (repo as unknown as Record<string, unknown>)[name] = (...args: unknown[]) => {
+      const run = queue.then(() => fn(...args));
+      queue = run.catch(() => undefined);
+      return run.then((result) => {
+        emit();
+        return result;
+      });
     };
   }
   return repo;

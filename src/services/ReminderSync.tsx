@@ -8,7 +8,7 @@ import { useEngine } from '@/engine/EngineProvider';
 import { getBank } from '@/personality/banks';
 import { useSettings } from '@/state/settings';
 
-import { addResponseListener, handleReminderResponse, lastResponse, syncReminders, type ReminderResponse } from './reminders';
+import { addResponseListener, handleReminderResponse, markHandled, syncReminders, takeLastResponse, type ReminderResponse } from './reminders';
 
 /**
  * Keeps scheduled reminders in step with the data: rebuilds them on launch, when the app
@@ -61,9 +61,10 @@ export function ReminderSync() {
   const dispatch = engine?.dispatch;
   useEffect(() => {
     const onResponse = async (r: ReminderResponse) => {
-      const id = r.notification.request.identifier;
+      const id = `${r.notification.request.identifier}|${r.actionIdentifier}|${r.notification.date}`;
       if (handled.current.has(id)) return;
       handled.current.add(id);
+      if (!(await markHandled(id))) return;
       const result = await handleReminderResponse(r, repo);
       if (result?.took) {
         const meds = await repo.listMeds();
@@ -73,7 +74,8 @@ export function ReminderSync() {
       }
       if (result?.snoozed) void syncReminders(repo, voiceRef.current);
     };
-    void lastResponse().then((r) => r && onResponse(r));
+    const launched = takeLastResponse();
+    if (launched) void onResponse(launched);
     const sub = addResponseListener((r) => void onResponse(r));
     return () => sub.remove();
   }, [repo, dispatch]);

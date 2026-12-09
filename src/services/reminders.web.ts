@@ -26,4 +26,5 @@ export async function handleReminderResponse(_response: ReminderResponse, _repo:
 }
 
 export const addResponseListener = (_fn: (r: ReminderResponse) => void) => ({ remove() {} });
-export const lastResponse = async (): Promise<ReminderResponse | null> => null;
+export const takeLastResponse = (): ReminderResponse | null => null;
+export const markHandled = async (_id: string): Promise<boolean> => true;

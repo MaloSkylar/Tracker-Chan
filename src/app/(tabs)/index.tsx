@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -43,6 +43,9 @@ export default function HomeScreen() {
   }, [repo]);
 
   useFocusEffect(useCallback(() => { void refresh(); }, [refresh]));
+  // Stay current when something is logged elsewhere, like Take on a reminder while Home is open.
+  useEffect(() => repo.subscribe(() => void refresh()), [repo, refresh]);
+  const taking = useRef(new Set<string>());
 
   const streak = engine?.state.streak.days ?? 0;
   const progress = engine?.progress;
@@ -55,10 +58,18 @@ export default function HomeScreen() {
   const name = settings.characterNames[settings.personality];
 
   async function take(d: TodayDose) {
-    const late = await repo.logDoseTaken(d.medication.id, d.scheduledFor);
-    await refresh();
-    const remaining = doses.filter((x) => !x.takenAt && x !== d).length;
-    engine?.dispatch({ type: 'dose_taken', med: d.medication.name, late, remaining });
+    // A double tap must not log twice or give her two reactions (and double bond XP).
+    const key = `${d.medication.id}|${d.scheduledFor}`;
+    if (d.takenAt || taking.current.has(key)) return;
+    taking.current.add(key);
+    try {
+      const late = await repo.logDoseTaken(d.medication.id, d.scheduledFor);
+      await refresh();
+      const remaining = doses.filter((x) => !x.takenAt && x !== d).length;
+      engine?.dispatch({ type: 'dose_taken', med: d.medication.name, late, remaining });
+    } finally {
+      taking.current.delete(key);
+    }
   }
 
   async function logMood(score: 1 | 2 | 3 | 4 | 5) {

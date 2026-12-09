@@ -36,8 +36,19 @@ export async function remindersAllowed(): Promise<boolean> {
   return (await Notifications.getPermissionsAsync()).granted;
 }
 
-/** Rebuilds every pending reminder from the current meds and logs. Safe to call often. */
-export async function syncReminders(repo: Repo, voice: ReminderVoice) {
+let running: Promise<void> = Promise.resolve();
+
+/**
+ * Rebuilds every pending reminder from the current meds and logs. Safe to call often:
+ * calls run one at a time, so an older plan can never land after a newer one
+ * (which would bring back a nudge for a dose that was just taken).
+ */
+export function syncReminders(repo: Repo, voice: ReminderVoice): Promise<void> {
+  running = running.then(() => syncNow(repo, voice)).catch(() => undefined);
+  return running;
+}
+
+async function syncNow(repo: Repo, voice: ReminderVoice) {
   if (!(await remindersAllowed())) return;
   const now = new Date();
   const [meds, logs, snoozesAll, recent] = await Promise.all([
@@ -101,6 +112,21 @@ export async function handleReminderResponse(
   return null;
 }
 
+const HANDLED_KEY = 'reminders.handled.v1';
+
+/** Remembers which reminder presses were already acted on, across launches, so one press never logs twice. */
+export async function markHandled(id: string): Promise<boolean> {
+  const seen = await readJson<string[]>(HANDLED_KEY, []);
+  if (seen.includes(id)) return false;
+  await AsyncStorage.setItem(HANDLED_KEY, JSON.stringify([...seen, id].slice(-100)));
+  return true;
+}
+
 export const addResponseListener = Notifications.addNotificationResponseReceivedListener;
-export const lastResponse = () => Notifications.getLastNotificationResponseAsync();
+/** The press that launched the app, if any. Cleared once read so it isn't replayed on the next launch. */
+export const takeLastResponse = (): Notifications.NotificationResponse | null => {
+  const r = Notifications.getLastNotificationResponse();
+  if (r) Notifications.clearLastNotificationResponse();
+  return r;
+};
 export type ReminderResponse = Notifications.NotificationResponse;

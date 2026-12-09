@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, Pressable, View } from 'react-native';
 
@@ -109,7 +109,9 @@ export default function MedEditor() {
   const setMed = (patch: Partial<Draft['med']>) => setD((cur) => ({ ...cur, med: { ...cur.med, ...patch } }));
   const close = () => (router.canGoBack() ? router.back() : router.replace('/meds'));
 
+  const saving = useRef(false);
   async function save() {
+    if (saving.current) return; // a double tap on Save must not add the med twice
     if (!d.med.name.trim()) {
       setError(t('meds.nameRequired'));
       return;
@@ -121,8 +123,13 @@ export default function MedEditor() {
       dose_amount: Number.isFinite(dose) ? dose : null,
       count_remaining: d.med.trackCount && Number.isFinite(count) ? count : null,
     };
-    if (isNew) await repo.addMedication(med, toConfig(d), d.reminder);
-    else await repo.updateMedication(id, med, toConfig(d), d.reminder);
+    saving.current = true;
+    try {
+      if (isNew) await repo.addMedication(med, toConfig(d), d.reminder);
+      else await repo.updateMedication(id, med, toConfig(d), d.reminder);
+    } finally {
+      saving.current = false;
+    }
     // Adding a med is the natural moment to ask for notification permission.
     if (d.kind !== 'prn') void ensurePermission();
     close();
