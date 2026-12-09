@@ -59,6 +59,9 @@ function Shell() {
         </Stack.Protected>
         {/* Reachable from setup too, for adding the first med. */}
         <Stack.Screen name="med/[id]" />
+        <Stack.Protected guard={__DEV__}>
+          <Stack.Screen name="art-preview" />
+        </Stack.Protected>
       </Stack>
       <AppLockGate />
     </>
